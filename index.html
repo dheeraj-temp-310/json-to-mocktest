@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="description" content="Professional, minimalist, dark-themed mock test platform with per-question time tracking, revision marking, notes, and detailed analytics.">
+  <meta name="theme-color" content="#090a0f">
+  <title>Portal</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div class="test-title-wrapper">
+          <span class="test-subtitle" id="headerTestSubtitle">Question 1 of 12</span>
+        </div>
+      </div>
+
+      <!-- Center: Timer & Mode Switch & Progress -->
+      <div class="header-center">
+        <!-- Mode Switch: Test vs Practice -->
+        <div class="mode-toggle-group" id="modeToggleGroup" title="Switch between Test Mode (exam simulation) and Practice Mode (instant answers & explanations)">
+          <button type="button" class="mode-toggle-btn active" data-mode="test" id="btnModeTest">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Test</span>
+          </button>
+          <button type="button" class="mode-toggle-btn" data-mode="practice" id="btnModePractice">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Practice</span>
+          </button>
+        </div>
+
+        <div class="timer-pill" id="timerPill" title="Test countdown timer" aria-live="polite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="timerDisplay">30:00</span>
+        </div>
+
+        <!-- Pause / Resume Test Button -->
+        <button type="button" class="btn-pause-test" id="btnTogglePause" title="Pause or Resume Timer & Test (Shortcut: P)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="pauseIcon">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <span id="pauseBtnText">Pause</span>
+        </button>
+
+        <div class="header-progress-track" title="Test completion progress">
+          <div class="header-progress-bar" id="headerProgressBar"></div>
+        </div>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="header-actions">
+        <button type="button" class="btn-icon-text" id="btnUploadJson" title="Load custom questions JSON">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span class="brand-text">Load JSON</span>
+        </button>
+
+        <button type="button" class="btn-icon-text" id="btnOpenPromptHeader" title="AI Prompts (PDF Question Generator & Revision Questions Prompt)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+          <span class="brand-text">Prompt</span>
+        </button>
+
+        <!-- Toggle Question Palette (crucial for mobile screens) -->
+        <button type="button" class="btn-icon-text btn-sidebar-toggle" id="btnToggleSidebar" title="Open Question Palette">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="brand-text">Palette</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Section -->
+    <main class="main-wrapper" id="mainWrapper">
+      
+      <!-- Active Test Area -->
+      <section class="test-workspace" id="testWorkspace" aria-label="Exam Question Area">
+        
+        <!-- Pause Test Overlay -->
+        <div class="pause-overlay hidden" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="Test Paused">
+          <div class="pause-card">
+            <div class="pause-icon-ring">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="4" width="4" height="16" rx="1.5"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1.5"></rect>
+              </svg>
+            </div>
+            <h2 class="pause-title">Test Session Paused</h2>
+            <p class="pause-desc">The timer and question time tracking are on hold. Questions and options are paused so you can take a break.</p>
+            
+            <div class="pause-stats-grid">
+              <div class="pause-stat-item">
+                <span class="pause-stat-label">Current Mode</span>
+                <span class="pause-stat-value" id="pauseStatMode">Test Mode</span>
+              </div>
+              <div class="pause-stat-item">
+                <span class="pause-stat-label">Time Remaining</span>
+                <span class="pause-stat-value" id="pauseStatTime">20:00</span>
+              </div>
+              <div class="pause-stat-item">
+                <span class="pause-stat-label">Progress</span>
+                <span class="pause-stat-value" id="pauseStatQuestion">Q 1 of 12</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-resume-test" id="btnResumeTestFromOverlay">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Resume Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Resume Saved Test Banner (if active state detected) -->
+        <div class="resume-banner hidden" id="resumeBanner">
+          <div>
+            <strong>Unfinished Test Found</strong>
+            <p style="font-size: 0.82rem; color: var(--text-secondary);">We detected a previously saved test session in your browser storage.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button type="button" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" id="btnDiscardSaved">Start Fresh</button>
+            <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" id="btnResumeSaved">Resume</button>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <article class="question-card fade-in" id="activeQuestionCard">
+          
+          <!-- Card Header & Meta Badges + Top Navigation Toolbar -->
+          <div class="question-header">
+            <div class="question-header-top-row">
+              <div class="question-meta-badge-group">
+                <span class="badge badge-index" id="badgeQuestionIndex">Q 1</span>
+                <span class="badge badge-category" id="badgeCategory">General</span>
+                <span class="badge badge-time-spent" id="badgeTimeSpent">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span id="currentQuestionTime">00:00</span>
+                </span>
+                <span class="badge badge-mode" id="badgeMode">Test Mode</span>
+              </div>
+
+              <!-- Top Action Controls (Mark + Notes) -->
+              <div class="question-actions-top">
+                <button type="button" class="btn-icon-text" id="btnMarkReview" title="Mark this question for revision (Shortcut: M)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span id="markReviewText">Mark for Revision</span>
+                </button>
+
+                <button type="button" class="btn-icon-text" id="btnToggleNotes" title="Open personal notes for this question (Shortcut: N)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  <span>Notes</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Top Navigation Toolbar (Clear Response, Pause, Prev, Next, Submit) -->
+            <div class="question-nav-top-toolbar" aria-label="Top Question Navigation">
+              <div class="nav-group">
+                <button type="button" class="btn btn-ghost btn-nav-compact" id="btnClearResponseTop" title="Clear chosen answer (Shortcut: C)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                  Clear Response
+                </button>
+                <button type="button" class="btn btn-ghost btn-nav-compact" id="btnPauseTop" title="Pause or Resume Timer & Test (Shortcut: P)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                    <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                  </svg>
+                  <span>Pause</span>
+                </button>
+              </div>
+
+              <div class="nav-group">
+                <button type="button" class="btn btn-secondary btn-nav-compact" id="btnPrevQuestionTop" title="Previous question (Shortcut: Left Arrow)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                  Previous
+                </button>
+                <button type="button" class="btn btn-primary btn-nav-compact" id="btnNextQuestionTop" title="Next question (Shortcut: Right Arrow)">
+                  Next
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+                <button type="button" class="btn btn-submit btn-nav-compact" id="btnOpenSubmitModalTop" title="Finish and submit test">
+                  Submit Test
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Content -->
+          <div class="question-text" id="questionText">
+            Loading test question...
+          </div>
+
+          <!-- Options Grid -->
+          <div class="options-grid" id="optionsContainer" role="radiogroup" aria-label="Answer options">
+            <!-- Dynamic option buttons inserted by app.js -->
+          </div>
+
+          <!-- Instant Feedback & Explanation Container (Practice Mode) -->
+          <div id="practiceFeedbackContainer"></div>
+
+          <!-- Notes Area Drawer -->
+          <div class="notes-drawer hidden" id="notesDrawer">
+            <div class="notes-header">
+              <span>Personal Notes (Question <span id="notesQuestionNum">1</span>)</span>
+              <span class="notes-status-saved" id="notesSaveStatus">Saved</span>
+            </div>
+            <textarea class="notes-textarea" id="questionNoteInput" placeholder="Write personal thoughts, doubts, or revision reminders here (e.g. 'Revise formula', 'Guessed option C')..."></textarea>
+          </div>
+
+        </article>
+
+        <!-- Bottom Action Navigation Bar (Sticky & thumb-friendly on smartphones) -->
+        <nav class="test-bottom-nav" aria-label="Question Navigation Bottom Bar">
+          <div class="nav-group-left">
+            <button type="button" class="btn btn-ghost btn-nav-bottom" id="btnClearResponse" title="Clear chosen answer (Shortcut: C)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <div class="nav-group-right">
+            <button type="button" class="btn btn-secondary btn-nav-bottom" id="btnPrevQuestion" title="Previous question (Shortcut: Left Arrow)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Prev</span>
+            </button>
+
+            <button type="button" class="btn btn-primary btn-nav-bottom" id="btnNextQuestion" title="Next question (Shortcut: Right Arrow)">
+              <span>Next</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+
+            <button type="button" class="btn btn-submit btn-nav-bottom" id="btnOpenSubmitModal" title="Finish and submit test">
+              <span>Submit</span>
+            </button>
+          </div>
+        </nav>
+
+      </section>
+
+      <!-- Sidebar Backdrop for Mobile -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- Question Palette Sidebar -->
+      <aside class="palette-sidebar" id="paletteSidebar" aria-label="Question Navigation Palette">
+        
+        <div class="palette-header">
+          <h2 class="palette-title">Question Palette</h2>
+          <button type="button" class="btn-icon-text" id="btnCloseSidebar" style="padding: 0.3rem 0.5rem;" title="Close palette">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live Status Summary -->
+        <div class="palette-summary">
+          <div class="summary-pill answered">
+            <span class="dot"></span>
+            <span>Answered</span>
+            <span class="summary-pill-count" id="countAnswered">0</span>
+          </div>
+          <div class="summary-pill unanswered">
+            <span class="dot"></span>
+            <span>Unanswered</span>
+            <span class="summary-pill-count" id="countUnanswered">0</span>
+          </div>
+          <div class="summary-pill marked">
+            <span class="dot"></span>
+            <span>Marked</span>
+            <span class="summary-pill-count" id="countMarked">0</span>
+          </div>
+          <div class="summary-pill marked-answered">
+            <span class="dot"></span>
+            <span>Ans + Marked</span>
+            <span class="summary-pill-count" id="countMarkedAnswered">0</span>
+          </div>
+        </div>
+
+        <!-- Grid of questions -->
+        <div class="palette-grid-container">
+          <div class="palette-grid" id="paletteGrid">
+            <!-- Palette number buttons generated dynamically -->
+          </div>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- ==========================================================================
+         Results & Performance Dashboard Screen
+         ========================================================================== -->
+    <section class="results-screen hidden" id="resultsScreen" aria-label="Test Results & Analysis Dashboard">
+      
+      <!-- Top Score Hero Card -->
+      <div class="results-header-card">
+        <div class="results-headline">
+          <span class="badge badge-category" id="resultsCategoryBadge">Assessment Completed</span>
+          <h2 class="results-title" id="resultsTestTitle">General Knowledge Mock Test</h2>
+          <p class="results-subtitle" id="resultsTimestamp">Completed on --:--</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap;" class="btn-print-hide">
+            <button type="button" class="btn btn-secondary" id="btnRetakeTestTop" style="font-size: 0.85rem; padding: 0.45rem 0.9rem;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <polyline points="23 20 23 14 17 14"></polyline>
+                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+              </svg>
+              Retake Test
+            </button>
+            <button type="button" class="btn btn-primary" id="btnExportReportTop" style="font-size: 0.85rem; padding: 0.45rem 0.9rem;" title="Download complete test analysis in JSON format">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export Report
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnExportMarkedTop" style="font-size: 0.85rem; padding: 0.45rem 0.9rem; border-color: rgba(245, 158, 11, 0.4); color: var(--color-warning);" title="Export only marked questions with personal notes in JSON format">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              Export Revision (<span id="topMarkedCount">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="score-hero-container">
+          <!-- Circular Progress Ring -->
+          <div class="progress-ring-wrapper">
+            <svg width="120" height="120">
+              <circle stroke="var(--bg-surface-elevated)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+              <circle id="scoreRingCircle" class="progress-ring-circle" stroke="var(--accent-primary)" stroke-width="8" stroke-dasharray="314.159" stroke-dashoffset="314.159" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
+            </svg>
+            <div class="progress-ring-text">
+              <span class="progress-ring-pct" id="resultsPercentage">0%</span>
+              <span class="progress-ring-label">Score</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Metrics Cards Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card accuracy">
+          <span class="metric-title">Accuracy Rate</span>
+          <span class="metric-number" id="metricAccuracy">0%</span>
+          <span class="metric-sub" id="metricAccuracySub">Correct / Answered</span>
+        </div>
+        <div class="metric-card correct">
+          <span class="metric-title">Correct Answers</span>
+          <span class="metric-number" id="metricCorrect">0</span>
+          <span class="metric-sub" id="metricCorrectSub">Score: 0 / 12</span>
+        </div>
+        <div class="metric-card incorrect">
+          <span class="metric-title">Incorrect Answers</span>
+          <span class="metric-number" id="metricIncorrect">0</span>
+          <span class="metric-sub">Questions wrong</span>
+        </div>
+        <div class="metric-card unanswered">
+          <span class="metric-title">Unanswered</span>
+          <span class="metric-number" id="metricUnanswered">0</span>
+          <span class="metric-sub">Questions skipped</span>
+        </div>
+        <div class="metric-card time">
+          <span class="metric-title">Total Time Used</span>
+          <span class="metric-number" id="metricTotalTime">00:00</span>
+          <span class="metric-sub" id="metricAvgTime">Avg: 0s / question</span>
+        </div>
+      </div>
+
+      <!-- Time Insights Row -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+        <div class="stat-item" style="padding: 1rem; border-color: var(--border-default);">
+          <span class="stat-label">⚡ Fastest Question Answered</span>
+          <span class="stat-value" id="metricFastestQ" style="font-size: 0.95rem; font-weight: 600; color: var(--accent-primary);">Question 1 (5s)</span>
+        </div>
+        <div class="stat-item" style="padding: 1rem; border-color: var(--border-default);">
+          <span class="stat-label">⏳ Slowest Question Spent</span>
+          <span class="stat-value" id="metricSlowestQ" style="font-size: 0.95rem; font-weight: 600; color: var(--color-warning);">Question 4 (1m 42s)</span>
+        </div>
+      </div>
+
+      <!-- Controls & Filter Bar -->
+      <div class="results-controls-bar">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all">All (<span id="tabCountAll">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="correct">Correct (<span id="tabCountCorrect">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="incorrect">Incorrect (<span id="tabCountIncorrect">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="unanswered">Unanswered (<span id="tabCountUnanswered">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="marked">Marked for Revision (<span id="tabCountMarked">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="notes">With Notes (<span id="tabCountNotes">0</span>)</button>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem;" class="btn-print-hide">
+          <button type="button" class="btn btn-secondary" id="btnRetakeTest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <polyline points="23 20 23 14 17 14"></polyline>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+            </svg>
+            Retake Test
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnOpenTemplateModal" title="Get AI prompt & JSON template to create tests">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+            AI Prompt & Template
+          </button>
+          <button type="button" class="btn btn-primary" id="btnExportReport" title="Download detailed report in JSON format">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export JSON Report
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnExportMarked" style="border-color: rgba(245, 158, 11, 0.4); color: var(--color-warning);" title="Export only marked questions with your personal notes in JSON format">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Export Marked (<span id="controlsMarkedCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Question by Question Review Container -->
+      <div class="review-list" id="reviewContainer">
+        <!-- Review cards inserted dynamically by app.js -->
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- ==========================================================================
+       MODALS
+       ========================================================================== -->
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-overlay" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="submitModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Confirm Test Submission
+        </h3>
+        <button type="button" class="btn-icon-text" id="btnCloseSubmitModal" style="padding: 0.2rem 0.4rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p>Are you sure you want to submit your mock test? Here is a breakdown of your current test progress:</p>
+        
+        <div class="confirmation-stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Total Questions</span>
+            <span class="stat-value" id="modalStatTotal">12</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Answered</span>
+            <span class="stat-value" id="modalStatAnswered" style="color: var(--color-success);">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Unanswered</span>
+            <span class="stat-value" id="modalStatUnanswered" style="color: var(--color-unanswered);">12</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Marked for Revision</span>
+            <span class="stat-value" id="modalStatMarked" style="color: var(--color-warning);">0</span>
+          </div>
+          <div class="stat-item" style="grid-column: span 2;">
+            <span class="stat-label">Time Remaining</span>
+            <span class="stat-value" id="modalStatTimeRemaining" style="color: var(--accent-primary);">30:00</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Note: You cannot modify your answers once the test is submitted.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelSubmit">Return to Test</button>
+        <button type="button" class="btn btn-submit" id="btnConfirmSubmit">Confirm & Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load / Custom JSON Modal -->
+  <div class="modal-overlay" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+    <div class="modal-card" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="jsonModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 16 12 12 8 16"></polyline>
+            <line x1="12" y1="12" x2="12" y2="21"></line>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+            <polyline points="16 16 12 12 8 16"></polyline>
+          </svg>
+          Load Custom Question JSON
+        </h3>
+        <button type="button" class="btn-icon-text" id="btnCloseJsonModal" style="padding: 0.2rem 0.4rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div style="margin-bottom: 0.5rem;">
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">Upload or paste a JSON test file.</span>
+        </div>
+
+        <div class="json-dropzone" id="jsonDropzone">
+          <input type="file" id="jsonFileInput" accept=".json,application/json" style="display: none;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" style="margin-bottom: 0.5rem;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <div style="font-size: 0.88rem; font-weight: 500;">Click to upload JSON file</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">or drag and drop here</div>
+        </div>
+
+        <textarea class="json-textarea" id="jsonPasteArea" placeholder='Or paste JSON here: { "testTitle": "...", "durationMinutes": 30, "questions": [...] }'></textarea>
+
+        <div class="error-banner" id="jsonErrorBanner"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelJson">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnApplyJson">Load & Start Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Prompt Modal -->
+  <div class="modal-overlay" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+    <div class="modal-card" style="max-width: 750px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="templateModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+          AI Prompts & Generators
+        </h3>
+        <button type="button" class="btn-icon-text" id="btnCloseTemplateModal" style="padding: 0.2rem 0.4rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; margin-bottom: 0.75rem; color: var(--text-secondary);">
+          Copy these prompts and paste them into ChatGPT, Claude, or Google Gemini to automatically generate full mock tests or doubt-based revision practice sets.
+        </p>
+
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab-btn active" id="tabPromptView">📄 PDF Question Generator</button>
+          <button type="button" class="modal-tab-btn" id="tabJsonView">🔄 Revision Questions Prompt</button>
+        </div>
+
+        <!-- Code Preview Box -->
+        <pre class="template-code-box" id="templateCodeDisplay"></pre>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnDownloadTemplate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download Prompt (.txt)
+        </button>
+        <button type="button" class="btn btn-primary" id="btnCopyTemplate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy to Clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Switch Mode Confirmation Modal -->
+  <div class="modal-overlay" id="switchModeModal" role="dialog" aria-modal="true" aria-labelledby="switchModeModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="switchModeModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Restart Test to Change Mode?
+        </h3>
+        <button type="button" class="btn-icon-text" id="btnCloseSwitchModeModal" style="padding: 0.2rem 0.4rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="switchModePromptText">
+          Switching mode requires restarting the test session. Your current answers and timer progress will be reset.
+        </p>
+        <div style="background-color: var(--bg-surface-elevated); border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 0.85rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+          <strong>• Practice Mode:</strong> Displays instant feedback, correct answers, and explanations right after selecting an option.<br>
+          <strong>• Test Mode:</strong> Realistic mock exam simulation with answers and metrics revealed only after final submission.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelSwitchMode">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmSwitchMode">Restart & Switch Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div class="toast-msg" id="toastMsg">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Copied to clipboard!</span>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+{
+  "testTitle": "Comprehensive General & Tech Aptitude Mock Test",
+  "durationMinutes": 20,
+  "description": "An all-round diagnostic mock assessment covering computer science, physical sciences, logical reasoning, mathematics, and general knowledge.",
+  "questions": [
+    {
+      "id": 1,
+      "category": "Space & Astronomy",
+      "question": "Which planet in our solar system is famously known as the 'Red Planet' due to iron oxide prevalent on its surface?",
+      "options": {
+        "A": "Venus",
+        "B": "Mars",
+        "C": "Jupiter",
+        "D": "Mercury"
+      },
+      "answer": "B",
+      "explanation": "Mars is known as the Red Planet because the iron minerals in the Martian soil oxidize, or rust, causing the soil and atmosphere to look red."
+    },
+    {
+      "id": 2,
+      "category": "Computer Science",
+      "question": "What is the average time complexity of searching for an element in a balanced Binary Search Tree (BST) with N nodes?",
+      "options": {
+        "A": "O(1)",
+        "B": "O(N)",
+        "C": "O(log N)",
+        "D": "O(N log N)"
+      },
+      "answer": "C",
+      "explanation": "In a balanced binary search tree, the height of the tree is bounded by O(log N). Since search discards half the remaining subtree at each step, search time complexity is O(log N)."
+    },
+    {
+      "id": 3,
+      "category": "Mathematics",
+      "question": "If a fair 6-sided die is rolled twice, what is the probability of rolling a sum of exactly 7?",
+      "options": {
+        "A": "1/6",
+        "B": "1/12",
+        "C": "5/36",
+        "D": "7/36"
+      },
+      "answer": "A",
+      "explanation": "There are 36 total outcomes when rolling two dice. The combinations summing to 7 are (1,6), (2,5), (3,4), (4,3), (5,2), and (6,1) — 6 favorable outcomes. Thus, probability = 6/36 = 1/6."
+    },
+    {
+      "id": 4,
+      "category": "Physics",
+      "question": "Which physical principle explains why airplanes generate upward aerodynamic lift via air pressure differences across the wing shape?",
+      "options": {
+        "A": "Pascal's Law",
+        "B": "Bernoulli's Principle",
+        "C": "Archimedes' Principle",
+        "D": "Hooke's Law"
+      },
+      "answer": "B",
+      "explanation": "Bernoulli's Principle states that an increase in the speed of a fluid occurs simultaneously with a decrease in static pressure. Air travels faster over the curved top of an airfoil, resulting in lower pressure above and higher pressure below, producing lift."
+    },
+    {
+      "id": 5,
+      "category": "Web Technology",
+      "question": "In standard JavaScript (ECMAScript), which of the following expressions evaluates to 'true'?",
+      "options": {
+        "A": "typeof null === 'object'",
+        "B": "NaN === NaN",
+        "C": "[] == false && [] == true",
+        "D": "null == undefined && null === undefined"
+      },
+      "answer": "A",
+      "explanation": "In JavaScript, `typeof null` returns `'object'` (a historical legacy behavior). `NaN === NaN` is false (use `Number.isNaN`), and `null === undefined` is false."
+    },
+    {
+      "id": 6,
+      "category": "Logical Reasoning",
+      "question": "Complete the sequence: 2, 6, 12, 20, 30, 42, __?",
+      "options": {
+        "A": "52",
+        "B": "54",
+        "C": "56",
+        "D": "58"
+      },
+      "answer": "C",
+      "explanation": "The differences between consecutive terms are +4, +6, +8, +10, +12. Therefore, the next difference is +14, giving 42 + 14 = 56 (alternatively, n * (n+1): 1*2, 2*3, 3*4, 4*5, 5*6, 6*7, 7*8=56)."
+    },
+    {
+      "id": 7,
+      "category": "General Knowledge",
+      "question": "Which chemical element has the highest electrical and thermal conductivity of all known metals at standard conditions?",
+      "options": {
+        "A": "Copper (Cu)",
+        "B": "Gold (Au)",
+        "C": "Silver (Ag)",
+        "D": "Aluminum (Al)"
+      },
+      "answer": "C",
+      "explanation": "Silver (Ag) possesses the highest electrical conductivity and thermal conductivity of all pure metals, followed closely by copper and gold."
+    },
+    {
+      "id": 8,
+      "category": "Computer Science",
+      "question": "In database normalization, which Normal Form guarantees that every non-prime attribute is non-transitively dependent on every candidate key?",
+      "options": {
+        "A": "First Normal Form (1NF)",
+        "B": "Second Normal Form (2NF)",
+        "C": "Third Normal Form (3NF)",
+        "D": "Boyce-Codd Normal Form (BCNF)"
+      },
+      "answer": "C",
+      "explanation": "A relation is in 3NF if it is in 2NF and no non-prime attribute is transitively dependent on any candidate key (i.e., non-key attributes only depend on the key)."
+    },
+    {
+      "id": 9,
+      "category": "Biology",
+      "question": "What organelle inside eukaryotic cells is known as the 'powerhouse of the cell' for generating adenosine triphosphate (ATP)?",
+      "options": {
+        "A": "Ribosome",
+        "B": "Mitochondria",
+        "C": "Endoplasmic Reticulum",
+        "D": "Golgi Apparatus"
+      },
+      "answer": "B",
+      "explanation": "Mitochondria convert oxygen and nutrients into ATP through oxidative phosphorylation, driving essential cellular functions."
+    },
+    {
+      "id": 10,
+      "category": "World Geography",
+      "question": "What is the deepest known oceanic trench on planet Earth?",
+      "options": {
+        "A": "Java Trench",
+        "B": "Puerto Rico Trench",
+        "C": "Mariana Trench (Challenger Deep)",
+        "D": "Tonga Trench"
+      },
+      "answer": "C",
+      "explanation": "The Mariana Trench located in the western Pacific Ocean contains the Challenger Deep, the deepest surveyed point in Earth's oceans at approximately 10,984 meters (36,037 ft)."
+    },
+    {
+      "id": 11,
+      "category": "Computer Science",
+      "question": "Which of the following HTTP status codes indicates that the client must authenticate itself to get the requested response?",
+      "options": {
+        "A": "400 Bad Request",
+        "B": "401 Unauthorized",
+        "C": "403 Forbidden",
+        "D": "404 Not Found"
+      },
+      "answer": "B",
+      "explanation": "HTTP 401 Unauthorized indicates that the request has not been applied because it lacks valid authentication credentials for the target resource (unlike 403 where credentials are known but access is forbidden)."
+    },
+    {
+      "id": 12,
+      "category": "Mathematics",
+      "question": "If the radius of a circle is increased by 50%, by what percentage does its area increase?",
+      "options": {
+        "A": "50%",
+        "B": "100%",
+        "C": "125%",
+        "D": "150%"
+      },
+      "answer": "C",
+      "explanation": "Area is proportional to r^2. If new radius is 1.5r, the new area is pi * (1.5r)^2 = 2.25 * (pi * r^2). The increase is (2.25 - 1) = 1.25 = 125%."
+    }
+  ]
+}
