@@ -435,8 +435,14 @@ textarea {
   transition: transform 380ms var(--ease-spring);
 }
 
-.mode-toggle-group:has(.practice-active)::before {
+.mode-toggle-group.practice-mode-active::before {
   transform: translateX(calc(100% + 2px));
+}
+
+@supports selector(.mode-toggle-group:has(.practice-active)) {
+  .mode-toggle-group:has(.practice-active)::before {
+    transform: translateX(calc(100% + 2px));
+  }
 }
 
 .mode-toggle-btn {
@@ -739,6 +745,7 @@ textarea {
   box-shadow: var(--shadow-glass);
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
+  view-transition-name: question-card;
   animation: question-enter 360ms var(--ease-out) both;
 }
 
@@ -865,6 +872,42 @@ textarea {
   line-height: 1.48;
   letter-spacing: -.028em;
   overflow-wrap: anywhere;
+}
+
+:root[data-question-nav-direction="next"] {
+  --question-nav-out-x: -12px;
+  --question-nav-in-x: 12px;
+}
+
+:root[data-question-nav-direction="previous"] {
+  --question-nav-out-x: 12px;
+  --question-nav-in-x: -12px;
+}
+
+::view-transition-old(question-card) {
+  animation: question-card-slide-out 180ms var(--ease-out) both;
+}
+
+::view-transition-new(question-card) {
+  animation: question-card-slide-in 220ms var(--ease-out) both;
+}
+
+@keyframes question-card-slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--question-nav-out-x, -12px));
+  }
+}
+
+@keyframes question-card-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--question-nav-in-x, 12px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 /* Answer options */
@@ -2642,6 +2685,11 @@ textarea {
   .fade-in {
     opacity: 1;
     transform: none;
+  }
+
+  ::view-transition-old(question-card),
+  ::view-transition-new(question-card) {
+    animation: none !important;
   }
 
   button:active,
