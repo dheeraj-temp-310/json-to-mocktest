@@ -49,6 +49,8 @@
   --shadow-sheet: 0 28px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--color-highlight);
 
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-fast: 170ms;
   --duration-medium: 260ms;
   --duration-sheet: 420ms;
@@ -123,6 +125,11 @@ button {
   border: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease-out);
+}
+
+button:active {
+  transform: scale(.98);
 }
 
 button:focus-visible,
@@ -388,7 +395,7 @@ textarea {
   pointer-events: none;
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  transition: opacity var(--duration-medium) ease-out, visibility var(--duration-medium);
+  transition: opacity var(--duration-medium) var(--ease-out), visibility var(--duration-medium);
 }
 
 /* 4. COMPONENTS */
@@ -440,7 +447,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 620;
-  transition: none;
+  transition: transform 120ms var(--ease-out);
 }
 
 .mode-toggle-btn.active {
@@ -515,7 +522,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 620;
-  transition: transform var(--duration-fast) ease-out;
+  transition: transform 120ms var(--ease-out);
 }
 
 .btn-pause-test svg,
@@ -559,7 +566,6 @@ textarea {
   border-radius: var(--radius-pill);
   background: var(--accent);
   box-shadow: 0 0 9px rgba(10,132,255,.55);
-  transition: width 260ms ease-out;
 }
 
 .app-header.results-mode .mode-toggle-group,
@@ -583,7 +589,7 @@ textarea {
   font-weight: 640;
   letter-spacing: -.005em;
   text-align: center;
-  transition: transform var(--duration-fast) ease-out;
+  transition: transform 120ms var(--ease-out);
 }
 
 .btn svg { width: 16px; height: 16px; }
@@ -691,7 +697,7 @@ textarea {
   border-radius: 20px;
   background: rgba(10,132,255,.085);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
-  animation: surface-enter 350ms var(--ease-spring) both;
+  animation: surface-enter 350ms var(--ease-out) both;
 }
 
 /* Saved-session banner above pause overlay */
@@ -728,7 +734,7 @@ textarea {
   box-shadow: var(--shadow-glass);
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
-  animation: question-enter 360ms var(--ease-spring) both;
+  animation: question-enter 360ms var(--ease-out) both;
 }
 
 .question-card::before,
@@ -877,7 +883,7 @@ textarea {
   color: rgba(255,255,255,.88);
   cursor: pointer;
   user-select: none;
-  transition: transform var(--duration-fast) ease-out;
+  transition: transform 120ms var(--ease-out);
 }
 
 .option-item:hover {
@@ -887,7 +893,7 @@ textarea {
   box-shadow: 0 8px 24px rgba(0,0,0,.15), inset 0 1px 0 rgba(255,255,255,.08);
 }
 
-.option-item:active { transform: scale(.985); }
+.option-item:active { transform: scale(.98); }
 
 .option-key {
   display: grid;
@@ -955,7 +961,7 @@ textarea {
 .option-item.practice-wrong {
   border-color: var(--color-danger-border);
   background: rgba(255,69,58,.12);
-  animation: wrong-nudge 300ms ease-out both;
+  animation: wrong-nudge 300ms var(--ease-out) both;
 }
 
 .option-item.practice-wrong .option-key {
@@ -986,7 +992,7 @@ textarea {
   border: 1px solid var(--color-hairline);
   border-radius: 18px;
   background: rgba(255,255,255,.055);
-  animation: surface-enter 300ms var(--ease-spring) both;
+  animation: surface-enter 300ms var(--ease-out) both;
 }
 
 .practice-feedback-card.correct { border-color: var(--color-success-border); }
@@ -1175,7 +1181,7 @@ textarea {
 }
 
 .notes-drawer:not(.hidden) {
-  animation: notes-enter 280ms var(--ease-spring) both;
+  animation: notes-enter 280ms var(--ease-out) both;
 }
 
 .test-bottom-nav {
@@ -1328,7 +1334,7 @@ textarea {
   font-size: 12px;
   font-weight: 680;
   font-variant-numeric: tabular-nums;
-  transition: transform var(--duration-fast) ease-out;
+  transition: transform 120ms var(--ease-out);
 }
 
 .palette-btn:hover {
@@ -1337,6 +1343,8 @@ textarea {
   background: rgba(255,255,255,.12);
   color: var(--text-primary);
 }
+
+.palette-btn:active { transform: scale(.98); }
 
 .palette-btn.current {
   border: 2px solid #fff;
@@ -1574,7 +1582,6 @@ textarea {
   stroke-dasharray: 314.159;
   stroke-dashoffset: 314.159;
   stroke-linecap: round;
-  transition: stroke-dashoffset 950ms var(--ease-spring);
   filter: drop-shadow(0 0 7px rgba(10,132,255,.32));
 }
 
@@ -1623,7 +1630,7 @@ textarea {
   border-radius: 20px;
   background: rgba(255,255,255,.055);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
-  transition: transform var(--duration-fast) ease-out;
+  transition: transform 120ms var(--ease-out);
 }
 
 .metric-card.accuracy,
@@ -1919,7 +1926,7 @@ textarea {
   pointer-events: none;
   -webkit-backdrop-filter: blur(28px) saturate(125%);
   backdrop-filter: blur(28px) saturate(125%);
-  transition: opacity var(--duration-medium) ease-out, visibility var(--duration-medium);
+  transition: opacity var(--duration-medium) var(--ease-out), visibility var(--duration-medium);
 }
 
 .modal-overlay.active {
@@ -1943,7 +1950,7 @@ textarea {
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
   transform: translateY(12px) scale(.96);
-  transition: transform var(--duration-sheet) var(--ease-spring), opacity var(--duration-medium) ease-out;
+  transition: transform var(--duration-sheet) var(--ease-spring), opacity var(--duration-medium) var(--ease-out);
   opacity: .92;
 }
 
@@ -2026,7 +2033,7 @@ textarea {
   color: var(--text-secondary);
   text-align: center;
   cursor: pointer;
-  transition: transform var(--duration-fast) ease-out;
+  transition: transform 120ms var(--ease-out);
 }
 
 .json-dropzone:hover,
@@ -2150,7 +2157,7 @@ textarea {
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
-  transition: opacity 220ms ease-out, transform 300ms var(--ease-spring);
+  transition: opacity 220ms var(--ease-out), transform 300ms var(--ease-spring);
 }
 
 .toast-msg.show {
@@ -2177,7 +2184,7 @@ textarea {
 }
 
 .fade-in {
-  animation: surface-enter 240ms ease-out both;
+  animation: surface-enter 240ms var(--ease-out) both;
 }
 
 @keyframes sheet-enter {
@@ -2209,22 +2216,34 @@ textarea {
 .option-item:nth-child(1),
 .palette-btn:nth-child(1) { animation-delay: 0ms; }
 .option-item:nth-child(2),
-.palette-btn:nth-child(2) { animation-delay: 22ms; }
+.palette-btn:nth-child(2) { animation-delay: 25ms; }
 .option-item:nth-child(3),
-.palette-btn:nth-child(3) { animation-delay: 44ms; }
+.palette-btn:nth-child(3) { animation-delay: 50ms; }
 .option-item:nth-child(4),
-.palette-btn:nth-child(4) { animation-delay: 66ms; }
+.palette-btn:nth-child(4) { animation-delay: 75ms; }
 .option-item:nth-child(5),
-.palette-btn:nth-child(5) { animation-delay: 88ms; }
+.palette-btn:nth-child(5) { animation-delay: 100ms; }
 .option-item:nth-child(6),
-.palette-btn:nth-child(6) { animation-delay: 110ms; }
+.palette-btn:nth-child(6) { animation-delay: 125ms; }
+.option-item:nth-child(7),
+.palette-btn:nth-child(7) { animation-delay: 150ms; }
+.option-item:nth-child(8),
+.palette-btn:nth-child(8) { animation-delay: 175ms; }
+.option-item:nth-child(9),
+.palette-btn:nth-child(9) { animation-delay: 200ms; }
+.option-item:nth-child(10),
+.palette-btn:nth-child(10) { animation-delay: 225ms; }
+.option-item:nth-child(11),
+.palette-btn:nth-child(11) { animation-delay: 250ms; }
+.option-item:nth-child(12),
+.palette-btn:nth-child(12) { animation-delay: 275ms; }
 
 .question-card,
 .review-item-card,
 .metric-card,
 .option-item,
 .palette-btn {
-  animation: surface-enter 360ms var(--ease-spring) both;
+  animation: surface-enter 360ms var(--ease-out) both;
 }
 
 @media (hover: hover) {
@@ -2586,24 +2605,20 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html { scroll-behavior: auto !important; }
 
   *,
   *::before,
   *::after {
-    animation-duration: .01ms;
-    animation-iteration-count: 1;
-    transition-duration: .01ms;
-    scroll-behavior: auto;
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 
   .fade-in {
-    animation: none;
     opacity: 1;
     transform: none;
   }
-
-  body::before { animation: none; }
 }
 
 
