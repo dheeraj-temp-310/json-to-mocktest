@@ -1912,7 +1912,7 @@ textarea {
   justify-content: center;
   padding: 24px;
   visibility: hidden;
-  background: rgba(0,0,0,.52);
+  background: rgba(0,0,0,.42);
   opacity: 0;
   pointer-events: none;
   -webkit-backdrop-filter: blur(28px) saturate(125%);
@@ -1936,7 +1936,7 @@ textarea {
   overflow: auto;
   border: 1px solid var(--color-hairline);
   border-radius: 28px;
-  background: rgba(30,30,34,.66);
+  background: rgba(22,26,38,.62);
   box-shadow: var(--shadow-sheet);
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
