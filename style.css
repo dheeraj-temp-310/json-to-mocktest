@@ -94,18 +94,18 @@ body {
 body::before {
   position: fixed;
   z-index: -1;
-  inset: -12%;
+  inset: 0;
   content: "";
   pointer-events: none;
   background-image:
-    radial-gradient(circle, rgba(10, 132, 255, 0.24) 0%, rgba(10, 132, 255, 0.14) 42%, transparent 72%),
-    radial-gradient(circle, rgba(94, 92, 230, 0.22) 0%, rgba(94, 92, 230, 0.13) 42%, transparent 72%),
-    radial-gradient(circle, rgba(191, 90, 242, 0.21) 0%, rgba(191, 90, 242, 0.12) 42%, transparent 72%),
-    radial-gradient(circle, rgba(100, 210, 255, 0.20) 0%, rgba(100, 210, 255, 0.12) 42%, transparent 72%);
+    radial-gradient(circle, rgba(10, 132, 255, 0.26) 0%, rgba(10, 132, 255, 0.16) 42%, transparent 72%),
+    radial-gradient(circle, rgba(94, 92, 230, 0.24) 0%, rgba(94, 92, 230, 0.15) 42%, transparent 72%),
+    radial-gradient(circle, rgba(191, 90, 242, 0.23) 0%, rgba(191, 90, 242, 0.14) 42%, transparent 72%),
+    radial-gradient(circle, rgba(100, 210, 255, 0.22) 0%, rgba(100, 210, 255, 0.13) 42%, transparent 72%);
   background-size: 420px 420px, 380px 380px, 330px 330px, 280px 280px;
-  background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%;
+  background-position: 15% 12%, 85% 18%, 82% 86%, 15% 82%;
   background-repeat: no-repeat;
-  filter: blur(96px);
+  filter: blur(84px);
   transform: translate3d(-1.1%, -0.7%, 0) scale(1);
   animation: ambient-drift 26s ease-in-out infinite;
 }
@@ -1912,7 +1912,7 @@ textarea {
   justify-content: center;
   padding: 24px;
   visibility: hidden;
-  background: rgba(0,0,0,.67);
+  background: rgba(0,0,0,.52);
   opacity: 0;
   pointer-events: none;
   -webkit-backdrop-filter: blur(28px) saturate(125%);
@@ -1936,7 +1936,7 @@ textarea {
   overflow: auto;
   border: 1px solid var(--color-hairline);
   border-radius: 28px;
-  background: rgba(30,30,34,.70);
+  background: rgba(30,30,34,.66);
   box-shadow: var(--shadow-sheet);
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
