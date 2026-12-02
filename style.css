@@ -829,7 +829,7 @@ textarea {
   align-items: center;
   gap: 9px;
   margin: -3px 0 -12px;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .15em;
@@ -1224,7 +1224,7 @@ textarea {
 }
 
 .palette-kicker {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-size: 9px;
   font-weight: 760;
   letter-spacing: .16em;
@@ -1966,8 +1966,6 @@ textarea {
   gap: 9px;
 }
 
-.stat-item-wide { grid-column: span 2; }
-
 .icon-button-compact {
   display: inline-grid;
   place-items: center;
@@ -2180,7 +2178,9 @@ textarea {
 
 .question-card,
 .review-item-card,
-.metric-card {
+.metric-card,
+.option-item,
+.palette-btn {
   animation: surface-enter 360ms var(--ease-spring) both;
 }
 
@@ -2264,7 +2264,7 @@ textarea {
   .app-header {
     grid-template-columns: minmax(0,1fr) auto;
     gap: 9px 12px;
-    padding: 10px 16px calc(10px + env(safe-area-inset-top));
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
   }
 
   .brand-icon {
