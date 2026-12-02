@@ -1622,16 +1622,16 @@ textarea {
 .progress-ring-wrapper {
   position: relative;
   display: grid;
-  width: 172px;
-  height: 172px;
+  width: 200px;
+  height: 200px;
   place-items: center;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(10,132,255,.10), transparent 70%);
+  background: radial-gradient(circle, rgba(10,132,255,.12), transparent 70%);
 }
 
 .progress-ring-wrapper svg {
-  width: 172px;
-  height: 172px;
+  width: 200px;
+  height: 200px;
   overflow: visible;
   transform: rotate(-90deg);
 }
@@ -1649,6 +1649,12 @@ textarea {
   filter: drop-shadow(0 0 7px rgba(10,132,255,.32));
 }
 
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .progress-ring-circle {
+    filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent) 42%, transparent));
+  }
+}
+
 .progress-ring-text {
   position: absolute;
   display: flex;
@@ -1659,7 +1665,7 @@ textarea {
 
 .progress-ring-pct {
   color: var(--text-primary);
-  font-size: 31px;
+  font-size: clamp(34px, 3vw, 40px);
   font-weight: 760;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.04em;
@@ -1728,11 +1734,22 @@ textarea {
   line-height: 1.45;
 }
 
-.metric-card.correct { border-top: 2px solid rgba(48,209,88,.65); }
-.metric-card.incorrect { border-top: 2px solid rgba(255,69,58,.65); }
-.metric-card.unanswered { border-top: 2px solid rgba(142,142,147,.55); }
-.metric-card.accuracy { border-top: 2px solid var(--accent); }
-.metric-card.time { border-top: 2px solid rgba(255,159,10,.65); }
+.metric-card.correct {
+  border-color: rgba(48,209,88,.22);
+  background: linear-gradient(145deg, rgba(48,209,88,.13), rgba(48,209,88,.045));
+}
+.metric-card.incorrect {
+  border-color: rgba(255,69,58,.22);
+  background: linear-gradient(145deg, rgba(255,69,58,.13), rgba(255,69,58,.045));
+}
+.metric-card.unanswered {
+  border-color: rgba(255,159,10,.24);
+  background: linear-gradient(145deg, rgba(255,159,10,.14), rgba(255,159,10,.05));
+}
+.metric-card.accuracy {
+  border-color: rgba(10,132,255,.24);
+  background: linear-gradient(145deg, rgba(10,132,255,.14), rgba(10,132,255,.05));
+}
 
 .insights-grid {
   display: grid;
@@ -2489,7 +2506,7 @@ textarea {
   .results-headline { align-items: center; }
   .results-title { font-size: 28px; }
   .results-header-actions { justify-content: center; }
-  .progress-ring-wrapper, .progress-ring-wrapper svg { width: 150px; height: 150px; }
+  .progress-ring-wrapper, .progress-ring-wrapper svg { width: 160px; height: 160px; }
   .metrics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
   .metric-card { min-height: 126px; padding: 15px; }
   .metric-card.accuracy { grid-column: 1 / -1; }
