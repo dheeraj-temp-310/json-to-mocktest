@@ -963,6 +963,8 @@ textarea {
   content: "✓";
   font-size: 13px;
   font-weight: 800;
+  opacity: 1;
+  transform: scale(1);
   animation: check-pop 240ms var(--ease-spring) both;
 }
 
@@ -2642,6 +2644,16 @@ textarea {
   .fade-in {
     opacity: 1;
     transform: none;
+  }
+
+  button:active,
+  .option-item:hover,
+  .option-item:active,
+  .palette-btn:hover,
+  .palette-btn:active,
+  .metric-card:hover,
+  .review-item-card:hover {
+    transform: none !important;
   }
 }
 
