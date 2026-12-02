@@ -2554,7 +2554,7 @@ textarea {
 }
 
 
-/* Narrow viewport containment: children must shrink inside their grid/flex parents. */
+/* Narrow viewport containment: grid/flex items must shrink inside their parents. */
 .app-container,
 .app-header,
 .brand-section,
@@ -2568,10 +2568,18 @@ textarea {
 .question-meta-badge-group,
 .question-actions-top,
 .options-grid,
+.option-item,
+.option-content,
+.practice-feedback-card,
+.notes-drawer,
 .test-bottom-nav,
 .nav-group-left,
 .nav-group-right,
+.btn-nav-bottom,
 .palette-sidebar,
+.palette-header,
+.palette-summary,
+.palette-grid-container,
 .results-screen,
 .results-header-card,
 .results-headline,
@@ -2589,7 +2597,14 @@ textarea {
 .review-card-header,
 .review-meta-group,
 .review-options-grid,
-.review-option {
+.review-option,
+.modal-card,
+.modal-body,
+.modal-footer,
+.confirmation-stats-grid,
+.pause-card,
+.pause-stats-grid,
+.pause-stat-item {
   min-width: 0;
 }
 
