@@ -1703,16 +1703,28 @@ textarea {
 .results-controls-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+/* Actions live in the results hero; keep the legacy duplicate buttons wired but hidden. */
+.results-controls-bar > .btn-print-hide { display: none; }
+
+.results-header-actions .btn {
+  min-height: 40px;
+  padding: 9px 15px;
 }
 
 .filter-tabs {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,.045);
   flex-wrap: wrap;
 }
 
