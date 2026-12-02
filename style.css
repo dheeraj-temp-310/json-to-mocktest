@@ -2717,3 +2717,30 @@ textarea {
     display: none;
   }
 }
+
+
+/* Mobile bottom navigation and toast clearance. Desktop layout is unaffected. */
+@media (max-width: 768px) {
+  :root {
+    --mobile-bottom-nav-height: 62px;
+    --mobile-bottom-nav-offset: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .test-bottom-nav {
+    right: 12px;
+    bottom: var(--mobile-bottom-nav-offset);
+    left: 12px;
+  }
+
+  .test-workspace {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+
+  .toast-msg {
+    right: 12px;
+    bottom: calc(var(--mobile-bottom-nav-height) + 16px + var(--mobile-bottom-nav-offset));
+    left: 12px;
+    max-width: none;
+    justify-content: center;
+  }
+}
