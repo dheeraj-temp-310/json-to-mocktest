@@ -20,7 +20,7 @@
 
   --text-primary: rgba(255, 255, 255, 0.96);
   --text-secondary: rgba(235, 235, 245, 0.60);
-  --text-tertiary: rgba(235, 235, 245, 0.30);
+  --text-tertiary: rgba(235, 235, 245, 0.55);
   --text-disabled: #68686d;
 
   --accent: #0a84ff;
@@ -214,7 +214,7 @@ select {
   outline: none;
   background: rgba(255, 255, 255, 0.055);
   color: var(--text-primary);
-  transition: border-color var(--duration-fast) ease-out, background var(--duration-fast) ease-out;
+  transition: none;
 }
 
 input::placeholder,
@@ -424,7 +424,7 @@ textarea {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 9px rgba(0,0,0,.22);
   content: "";
   transform: translateX(0);
-  transition: transform 380ms var(--ease-spring), background 180ms ease-out;
+  transition: transform 380ms var(--ease-spring);
 }
 
 .mode-toggle-group:has(.practice-active)::before {
@@ -444,7 +444,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 620;
-  transition: color var(--duration-fast) ease-out;
+  transition: none;
 }
 
 .mode-toggle-btn.active {
@@ -519,7 +519,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 620;
-  transition: transform var(--duration-fast) ease-out, background var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  transition: transform var(--duration-fast) ease-out;
 }
 
 .btn-pause-test svg,
@@ -587,7 +587,7 @@ textarea {
   font-weight: 640;
   letter-spacing: -.005em;
   text-align: center;
-  transition: transform var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, background var(--duration-fast) ease-out, box-shadow var(--duration-fast) ease-out;
+  transition: transform var(--duration-fast) ease-out;
 }
 
 .btn svg { width: 16px; height: 16px; }
@@ -874,7 +874,7 @@ textarea {
   color: rgba(255,255,255,.88);
   cursor: pointer;
   user-select: none;
-  transition: transform var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, background var(--duration-fast) ease-out, box-shadow var(--duration-fast) ease-out;
+  transition: transform var(--duration-fast) ease-out;
 }
 
 .option-item:hover {
@@ -898,7 +898,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 700;
-  transition: border-color var(--duration-fast) ease-out, background var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  transition: none;
 }
 
 .option-content {
@@ -1395,8 +1395,6 @@ textarea {
   background: rgba(35,35,39,.78);
   box-shadow: var(--shadow-sheet);
   text-align: center;
-  -webkit-backdrop-filter: var(--blur-raised);
-  backdrop-filter: var(--blur-raised);
   animation: sheet-enter var(--duration-sheet) var(--ease-spring) both;
 }
 
@@ -1614,7 +1612,7 @@ textarea {
   border-radius: 20px;
   background: rgba(255,255,255,.055);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
-  transition: transform var(--duration-fast) ease-out, background var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+  transition: transform var(--duration-fast) ease-out;
 }
 
 .metric-card.accuracy { grid-column: span 2; }
@@ -1715,7 +1713,7 @@ textarea {
   font-size: 11px;
   font-weight: 640;
   white-space: nowrap;
-  transition: background var(--duration-fast) ease-out, color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+  transition: none;
 }
 
 .filter-tab:hover {
@@ -1901,8 +1899,6 @@ textarea {
   border-radius: 28px;
   background: rgba(30,30,34,.88);
   box-shadow: var(--shadow-sheet);
-  -webkit-backdrop-filter: var(--blur-raised);
-  backdrop-filter: var(--blur-raised);
   transform: translateY(12px) scale(.96);
   transition: transform var(--duration-sheet) var(--ease-spring), opacity var(--duration-medium) ease-out;
   opacity: .92;
@@ -1987,7 +1983,7 @@ textarea {
   color: var(--text-secondary);
   text-align: center;
   cursor: pointer;
-  transition: border-color var(--duration-fast) ease-out, background var(--duration-fast) ease-out, transform var(--duration-fast) ease-out;
+  transition: transform var(--duration-fast) ease-out;
 }
 
 .json-dropzone:hover,
@@ -2055,7 +2051,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 630;
-  transition: background var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  transition: none;
 }
 
 .modal-tab-btn.active {
@@ -2159,8 +2155,8 @@ textarea {
 }
 
 @keyframes play-breathe {
-  0%, 100% { box-shadow: 0 0 0 8px rgba(10,132,255,.045); }
-  50% { box-shadow: 0 0 0 13px rgba(10,132,255,.085); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
 }
 
 .option-item:nth-child(1),
