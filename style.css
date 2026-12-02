@@ -2233,6 +2233,16 @@ textarea {
   50% { transform: scale(1.045); }
 }
 
+
+
+.question-card,
+.review-item-card,
+.metric-card,
+.option-item,
+.palette-btn {
+  animation: surface-enter 360ms var(--ease-out) both;
+}
+
 .option-item:nth-child(1),
 .palette-btn:nth-child(1) { animation-delay: 0ms; }
 .option-item:nth-child(2),
@@ -2257,14 +2267,6 @@ textarea {
 .palette-btn:nth-child(11) { animation-delay: 250ms; }
 .option-item:nth-child(12),
 .palette-btn:nth-child(12) { animation-delay: 275ms; }
-
-.question-card,
-.review-item-card,
-.metric-card,
-.option-item,
-.palette-btn {
-  animation: surface-enter 360ms var(--ease-out) both;
-}
 
 @media (hover: hover) {
   .metric-card:hover,
