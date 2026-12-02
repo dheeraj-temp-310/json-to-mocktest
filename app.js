@@ -757,6 +757,7 @@
   function resumeTest() {
     if (state.isSubmitted || !state.isPaused) return;
     state.isPaused = false;
+    if (DOM.resumeBanner) DOM.resumeBanner.classList.add('hidden');
     lastTimestamp = Date.now();
     startTimerEngine();
     updateTimerDisplay();
