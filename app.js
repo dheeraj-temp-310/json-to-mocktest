@@ -672,10 +672,6 @@
     if (DOM.headerTestTitle) DOM.headerTestTitle.textContent = state.testTitle;
 
     // Restore header elements for active test
-    if (DOM.modeToggleGroup) DOM.modeToggleGroup.style.display = 'inline-flex';
-    if (DOM.btnTogglePause) DOM.btnTogglePause.style.display = 'inline-flex';
-    if (DOM.btnToggleSidebar) DOM.btnToggleSidebar.style.display = 'inline-flex';
-    if (DOM.timerPill) DOM.timerPill.style.display = 'flex';
 
     renderPalette();
     renderCurrentQuestion();
@@ -1250,9 +1246,6 @@
     DOM.headerTestSubtitle.textContent = "Test Completed • Performance Analysis";
 
     // Hide active test header controls on results screen
-    if (DOM.modeToggleGroup) DOM.modeToggleGroup.style.display = 'none';
-    if (DOM.btnTogglePause) DOM.btnTogglePause.style.display = 'none';
-    if (DOM.btnToggleSidebar) DOM.btnToggleSidebar.style.display = 'none';
 
     // Stop header timer pill & set full progress bar
     updateTimerDisplay();
