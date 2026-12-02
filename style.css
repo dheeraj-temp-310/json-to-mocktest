@@ -1049,7 +1049,12 @@ textarea {
 .option-feedback-label.correct,
 .review-option-flag.correct { color: #30D158; }
 .option-feedback-label.incorrect,
-.review-option-flag.incorrect { color: #FF453A; }
+.review-option-flag.incorrect {
+  color: #FF453A;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(0,0,0,.20);
+}
 
 .practice-feedback-card {
   overflow: hidden;
