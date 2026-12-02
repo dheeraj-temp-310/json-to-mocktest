@@ -1298,7 +1298,7 @@
       scoreRingAnimationFrame = null;
     }
 
-    const circumference = 2 * Math.PI * 50;
+    const circumference = 2 * Math.PI * 55;
     const target = Math.max(0, Math.min(100, Number(scorePercentage) || 0));
     const prefersReducedMotion = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
