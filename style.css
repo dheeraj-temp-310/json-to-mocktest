@@ -2488,6 +2488,19 @@ textarea {
   .btn-nav-bottom { padding-inline: 8px; font-size: 11px; }
 }
 
+
+/* Desktop-only palette and answer-grid refinements. */
+@media (min-width: 1101px) {
+  #btnCloseSidebar {
+    display: none;
+  }
+
+  .options-grid {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 /* 9. PRINT */
 @media print {
   html, body {
