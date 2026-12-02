@@ -136,6 +136,7 @@
   let timerInterval = null;
   let lastTimestamp = Date.now();
   let pendingSwitchMode = null;
+  let questionViewTransitionId = 0;
 
   // --- DOM References Dictionary ---
   let DOM = {};
@@ -841,6 +842,8 @@
       DOM.btnModeTest.classList.toggle('active', !isPractice);
       DOM.btnModePractice.classList.toggle('active', isPractice);
       DOM.btnModePractice.classList.toggle('practice-active', isPractice);
+      const modeToggleGroup = DOM.btnModePractice.closest('.mode-toggle-group');
+      if (modeToggleGroup) modeToggleGroup.classList.toggle('practice-mode-active', isPractice);
     }
 
     if (DOM.badgeMode) {
@@ -982,10 +985,48 @@
     saveStateToStorage();
   }
 
+  function renderQuestionWithTransition(direction) {
+    const prefersReducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || typeof document.startViewTransition !== 'function') {
+      renderCurrentQuestion();
+      return;
+    }
+
+    const root = document.documentElement;
+    const transitionId = ++questionViewTransitionId;
+    root.dataset.questionNavDirection = direction;
+
+    const clearDirection = () => {
+      if (transitionId === questionViewTransitionId) {
+        delete root.dataset.questionNavDirection;
+      }
+    };
+
+    try {
+      const transition = document.startViewTransition(() => {
+        renderCurrentQuestion();
+      });
+
+      transition.finished.then(clearDirection, (error) => {
+        clearDirection();
+        if (error && error.name !== 'AbortError') {
+          console.error('Question view transition failed:', error);
+        }
+      });
+    } catch (error) {
+      clearDirection();
+      renderCurrentQuestion();
+      console.error('Question view transition could not start:', error);
+    }
+  }
+
   function navigateQuestion(newIndex) {
     if (newIndex < 0 || newIndex >= state.questions.length) return;
+    const direction = newIndex >= state.currentIndex ? 'next' : 'previous';
     state.currentIndex = newIndex;
-    renderCurrentQuestion();
+    renderQuestionWithTransition(direction);
     saveStateToStorage();
   }
 
