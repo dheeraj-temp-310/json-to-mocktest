@@ -1308,8 +1308,8 @@
 
     const renderProgress = progress => {
       const easedProgress = 1 - Math.pow(1 - progress, 3);
-      const currentPercentage = Math.round(target * easedProgress);
-      percentage.textContent = `${currentPercentage}%`;
+      const currentPercentage = target * easedProgress;
+      percentage.textContent = `${Math.round(currentPercentage)}%`;
       circle.style.strokeDashoffset = String(
         circumference - (currentPercentage / 100) * circumference
       );
