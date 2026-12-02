@@ -745,7 +745,6 @@ textarea {
   box-shadow: var(--shadow-glass);
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
-  view-transition-name: question-card;
   animation: question-enter 360ms var(--ease-out) both;
 }
 
@@ -874,21 +873,21 @@ textarea {
   overflow-wrap: anywhere;
 }
 
-:root[data-question-nav-direction="next"] {
+.question-card[data-question-nav-direction="next"] {
   --question-nav-out-x: -12px;
   --question-nav-in-x: 12px;
 }
 
-:root[data-question-nav-direction="previous"] {
+.question-card[data-question-nav-direction="previous"] {
   --question-nav-out-x: 12px;
   --question-nav-in-x: -12px;
 }
 
-::view-transition-old(question-card) {
+.question-card::view-transition-old(root) {
   animation: question-card-slide-out 180ms var(--ease-out) both;
 }
 
-::view-transition-new(question-card) {
+.question-card::view-transition-new(root) {
   animation: question-card-slide-in 220ms var(--ease-out) both;
 }
 
@@ -2721,8 +2720,8 @@ textarea {
     transform: none;
   }
 
-  ::view-transition-old(question-card),
-  ::view-transition-new(question-card) {
+  .question-card::view-transition-old(root),
+  .question-card::view-transition-new(root) {
     animation: none !important;
   }
 
