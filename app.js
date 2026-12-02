@@ -192,13 +192,6 @@
       btnNextQuestion: document.getElementById('btnNextQuestion'),
       btnOpenSubmitModal: document.getElementById('btnOpenSubmitModal'),
 
-      // Top Navigation Toolbar Controls
-      btnClearResponseTop: document.getElementById('btnClearResponseTop'),
-      btnPauseTop: document.getElementById('btnPauseTop'),
-      btnPrevQuestionTop: document.getElementById('btnPrevQuestionTop'),
-      btnNextQuestionTop: document.getElementById('btnNextQuestionTop'),
-      btnOpenSubmitModalTop: document.getElementById('btnOpenSubmitModalTop'),
-
       // Palette Sidebar
       paletteSidebar: document.getElementById('paletteSidebar'),
       sidebarBackdrop: document.getElementById('sidebarBackdrop'),
@@ -828,14 +821,6 @@
       }
     }
 
-    // Update Top Toolbar Pause Button
-    if (DOM.btnPauseTop) {
-      DOM.btnPauseTop.classList.toggle('active', isPaused);
-      DOM.btnPauseTop.innerHTML = isPaused
-        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> <span>Resume</span>'
-        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg> <span>Pause</span>';
-    }
-
     // Update Timer Pill
     if (DOM.timerPill) {
       DOM.timerPill.classList.toggle('paused', isPaused);
@@ -967,14 +952,12 @@
       }
     }
 
-    // Navigation buttons state (top toolbar)
+    // Navigation buttons state
     const isFirst = state.currentIndex === 0;
     const isLast = state.currentIndex === state.questions.length - 1;
 
     if (DOM.btnPrevQuestion) DOM.btnPrevQuestion.disabled = isFirst;
-    if (DOM.btnPrevQuestionTop) DOM.btnPrevQuestionTop.disabled = isFirst;
     if (DOM.btnNextQuestion) DOM.btnNextQuestion.disabled = isLast;
-    if (DOM.btnNextQuestionTop) DOM.btnNextQuestionTop.disabled = isLast;
 
     // Update Palette active state
     updatePaletteActiveState();
@@ -2574,15 +2557,8 @@ Take every doubtful question I provide, preserve it exactly as the first questio
     if (DOM.btnClearResponse) DOM.btnClearResponse.addEventListener('click', clearCurrentAnswer);
     if (DOM.btnOpenSubmitModal) DOM.btnOpenSubmitModal.addEventListener('click', openSubmitConfirmationModal);
 
-    // Navigation (Top toolbar)
-    if (DOM.btnPrevQuestionTop) DOM.btnPrevQuestionTop.addEventListener('click', () => navigateQuestion(state.currentIndex - 1));
-    if (DOM.btnNextQuestionTop) DOM.btnNextQuestionTop.addEventListener('click', () => navigateQuestion(state.currentIndex + 1));
-    if (DOM.btnClearResponseTop) DOM.btnClearResponseTop.addEventListener('click', clearCurrentAnswer);
-    if (DOM.btnOpenSubmitModalTop) DOM.btnOpenSubmitModalTop.addEventListener('click', openSubmitConfirmationModal);
-
     // Pause Controls
     if (DOM.btnTogglePause) DOM.btnTogglePause.addEventListener('click', togglePause);
-    if (DOM.btnPauseTop) DOM.btnPauseTop.addEventListener('click', togglePause);
     if (DOM.btnResumeTestFromOverlay) DOM.btnResumeTestFromOverlay.addEventListener('click', resumeTest);
 
     DOM.btnMarkReview.addEventListener('click', toggleMarkForReview);
