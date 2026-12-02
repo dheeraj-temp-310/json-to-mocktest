@@ -1316,7 +1316,7 @@ textarea {
   font-size: 12px;
   font-weight: 680;
   font-variant-numeric: tabular-nums;
-  transition: transform var(--duration-fast) ease-out, background var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, box-shadow var(--duration-fast) ease-out;
+  transition: transform var(--duration-fast) ease-out;
 }
 
 .palette-btn:hover {
