@@ -281,7 +281,8 @@
       btnCopyTemplate: document.getElementById('btnCopyTemplate'),
       btnDownloadTemplate: document.getElementById('btnDownloadTemplate'),
       toastMsg: document.getElementById('toastMsg'),
-      toastText: document.getElementById('toastText')
+      toastText: document.getElementById('toastText'),
+      appHeader: document.querySelector('.app-header')
     };
   }
 
@@ -478,7 +479,10 @@
         const displayLabel = k.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
         html += `
           <div class="explanation-extra-box">
-            <div class="explanation-extra-title">💡 ${escapeHTML(displayLabel)}</div>
+            <div class="explanation-extra-title">
+              <svg class="explanation-extra-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.2 14.5a6 6 0 1 1 7.6 0c-.8.6-1.3 1.4-1.5 2.5h-4.6c-.2-1.1-.7-1.9-1.5-2.5Z"/></svg>
+              ${escapeHTML(displayLabel)}
+            </div>
             <div class="explanation-extra-text">${formatInlineText(typeof extraVal === 'object' ? JSON.stringify(extraVal) : extraVal)}</div>
           </div>
         `;
@@ -660,9 +664,10 @@
   function startTestUI() {
     if (DOM.mainWrapper) {
       DOM.mainWrapper.classList.remove('hidden');
-      DOM.mainWrapper.style.display = 'flex';
+      if (DOM.appHeader) DOM.appHeader.classList.remove('results-mode');
+
     }
-    DOM.testWorkspace.style.display = 'flex';
+
     DOM.resultsScreen.classList.add('hidden');
     if (DOM.headerTestTitle) DOM.headerTestTitle.textContent = state.testTitle;
 
@@ -798,7 +803,7 @@
       DOM.pauseOverlay.classList.toggle('hidden', !isPaused);
       if (isPaused) {
         if (DOM.pauseStatMode) {
-          DOM.pauseStatMode.textContent = state.mode === 'practice' ? '⚡ Practice Mode' : '⏱️ Test Mode';
+          DOM.pauseStatMode.textContent = state.mode === 'practice' ? 'Practice Mode' : 'Test Mode';
         }
         if (DOM.pauseStatTime) {
           DOM.pauseStatTime.textContent = formatTime(state.secondsRemaining);
@@ -871,17 +876,8 @@
     }
 
     if (DOM.badgeMode) {
-      if (isPractice) {
-        DOM.badgeMode.textContent = "⚡ Practice Mode";
-        DOM.badgeMode.style.backgroundColor = "rgba(16, 185, 129, 0.12)";
-        DOM.badgeMode.style.borderColor = "rgba(16, 185, 129, 0.35)";
-        DOM.badgeMode.style.color = "var(--color-success)";
-      } else {
-        DOM.badgeMode.textContent = "⏱️ Test Mode";
-        DOM.badgeMode.style.backgroundColor = "rgba(56, 189, 248, 0.1)";
-        DOM.badgeMode.style.borderColor = "rgba(56, 189, 248, 0.25)";
-        DOM.badgeMode.style.color = "var(--accent-primary)";
-      }
+      DOM.badgeMode.classList.toggle('practice-mode', isPractice);
+      DOM.badgeMode.textContent = isPractice ? "Practice Mode" : "Test Mode";
     }
 
     // Question text
@@ -923,13 +919,13 @@
       if (isPractice && hasAnswered) {
         if (isSelected && isCorrectKey) {
           extraClass = 'practice-correct';
-          badgeHTML = ' <span style="margin-left:auto; font-size:0.75rem; font-weight:700; color:var(--color-success);">✓ Correct</span>';
+          badgeHTML = ' <span class="option-feedback-label correct">✓ Correct</span>';
         } else if (isSelected && !isCorrectKey) {
           extraClass = 'practice-wrong';
-          badgeHTML = ' <span style="margin-left:auto; font-size:0.75rem; font-weight:700; color:var(--color-danger);">✗ Your Choice</span>';
+          badgeHTML = ' <span class="option-feedback-label incorrect">✗ Your Choice</span>';
         } else if (!isSelected && isCorrectKey) {
           extraClass = 'practice-correct';
-          badgeHTML = ' <span style="margin-left:auto; font-size:0.75rem; font-weight:700; color:var(--color-success);">✓ Correct Answer</span>';
+          badgeHTML = ' <span class="option-feedback-label correct">✓ Correct Answer</span>';
         }
       } else if (isSelected) {
         extraClass = 'selected';
@@ -1242,11 +1238,11 @@
 
     if (DOM.mainWrapper) {
       DOM.mainWrapper.classList.add('hidden');
-      DOM.mainWrapper.style.display = 'none';
+      if (DOM.appHeader) DOM.appHeader.classList.add('results-mode');
+
     }
-    DOM.testWorkspace.style.display = 'none';
+
     DOM.resultsScreen.classList.remove('hidden');
-    DOM.resultsScreen.style.display = 'flex';
 
     DOM.resultsTestTitle.textContent = state.testTitle;
     DOM.resultsTimestamp.textContent = `Completed on ${state.submittedAt}`;
@@ -1329,9 +1325,7 @@
 
     if (filtered.length === 0) {
       DOM.reviewContainer.innerHTML = `
-        <div style="text-align: center; padding: 3rem; color: var(--text-muted); background: var(--bg-surface); border-radius: var(--radius-md); border: 1px dashed var(--border-subtle);">
-          No questions match this filter criteria.
-        </div>
+        <div class="review-empty-state">No questions match this filter criteria.</div>
       `;
       return;
     }
@@ -1358,15 +1352,15 @@
 
         if (optKey === q.correctAnswer) {
           optClass = 'is-correct';
-          badge = ' <span style="margin-left:auto; font-size:0.75rem; font-weight:600;">✓ Correct Answer</span>';
+          badge = ' <span class="review-option-flag correct">✓ Correct Answer</span>';
         } else if (optKey === q.userAnswer && !q.isCorrect) {
           optClass = 'is-user-wrong';
-          badge = ' <span style="margin-left:auto; font-size:0.75rem; font-weight:600;">✗ Your Answer</span>';
+          badge = ' <span class="review-option-flag incorrect">✗ Your Answer</span>';
         }
 
         optionsHTML += `
           <div class="review-option ${optClass}">
-            <strong style="width:20px;">${optKey}.</strong>
+            <strong class="review-option-key">${optKey}.</strong>
             <span>${escapeHTML(optVal)}</span>
             ${badge}
           </div>
@@ -1377,29 +1371,29 @@
       if (q.note && q.note.trim()) {
         noteHTML = `
           <div class="review-note-box">
-            <strong>📝 Your Personal Note:</strong> ${escapeHTML(q.note)}
+            <strong class="review-note-title">Your Personal Note</strong><span>${escapeHTML(q.note)}</span>
           </div>
         `;
       }
 
       const explanationHTML = formatExplanationHTML(q.explanation, q.options, q.correctAnswer, q.userAnswer);
 
-      let markedBadge = q.isMarked ? `<span class="badge" style="background:var(--color-warning-bg); border:1px solid var(--color-warning-border); color:var(--color-warning);">Marked for Revision</span>` : '';
+      let markedBadge = q.isMarked ? `<span class="badge review-marked-badge">Marked for Revision</span>` : '';
 
       card.innerHTML = `
         <div class="review-card-header">
-          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <div class="review-meta-group">
             <span class="badge badge-index">Question ${q.index}</span>
             <span class="badge badge-category">${escapeHTML(q.category)}</span>
             <span class="badge ${statusClass}">${statusLabel}</span>
             ${markedBadge}
           </div>
-          <div style="font-size:0.78rem; font-family:var(--font-mono); color:var(--text-muted);">
+          <div class="review-time">
             Time Spent: ${formatTime(q.timeSpent)}
           </div>
         </div>
 
-        <div style="font-size:1.05rem; font-weight:500; color:var(--text-primary);">
+        <div class="review-question-text">
           ${escapeHTML(q.question)}
         </div>
 
