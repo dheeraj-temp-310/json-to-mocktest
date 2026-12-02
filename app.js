@@ -987,26 +987,32 @@
   }
 
   function renderQuestionWithTransition(direction) {
+    const transitionRoot = DOM.activeQuestionCard;
     const prefersReducedMotion = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion || typeof document.startViewTransition !== 'function') {
+    // Element-scoped transitions keep the animated snapshot inside the question card.
+    // Browsers without Element.startViewTransition retain the instant-render fallback.
+    if (
+      prefersReducedMotion ||
+      !transitionRoot ||
+      typeof transitionRoot.startViewTransition !== 'function'
+    ) {
       renderCurrentQuestion();
       return;
     }
 
-    const root = document.documentElement;
     const transitionId = ++questionViewTransitionId;
-    root.dataset.questionNavDirection = direction;
+    transitionRoot.dataset.questionNavDirection = direction;
 
     const clearDirection = () => {
       if (transitionId === questionViewTransitionId) {
-        delete root.dataset.questionNavDirection;
+        delete transitionRoot.dataset.questionNavDirection;
       }
     };
 
     try {
-      const transition = document.startViewTransition(() => {
+      const transition = transitionRoot.startViewTransition(() => {
         renderCurrentQuestion();
       });
 
