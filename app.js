@@ -143,7 +143,6 @@
   function initDOM() {
     DOM = {
       // Header
-
       headerTestSubtitle: document.getElementById('headerTestSubtitle'),
       timerPill: document.getElementById('timerPill'),
       timerDisplay: document.getElementById('timerDisplay'),
@@ -156,14 +155,12 @@
       btnToggleSidebar: document.getElementById('btnToggleSidebar'),
 
       // Mode Switch Controls
-
       btnModeTest: document.getElementById('btnModeTest'),
       btnModePractice: document.getElementById('btnModePractice'),
       badgeMode: document.getElementById('badgeMode'),
 
       // Main Test Area
       mainWrapper: document.getElementById('mainWrapper'),
-
       pauseOverlay: document.getElementById('pauseOverlay'),
       pauseStatMode: document.getElementById('pauseStatMode'),
       pauseStatTime: document.getElementById('pauseStatTime'),
@@ -175,7 +172,6 @@
       activeQuestionCard: document.getElementById('activeQuestionCard'),
       badgeQuestionIndex: document.getElementById('badgeQuestionIndex'),
       badgeCategory: document.getElementById('badgeCategory'),
-
       currentQuestionTime: document.getElementById('currentQuestionTime'),
       btnMarkReview: document.getElementById('btnMarkReview'),
       markReviewText: document.getElementById('markReviewText'),
@@ -262,7 +258,6 @@
       // AI Template Modal
       templateModal: document.getElementById('templateModal'),
       btnCloseTemplateModal: document.getElementById('btnCloseTemplateModal'),
-
       tabPromptView: document.getElementById('tabPromptView'),
       tabJsonView: document.getElementById('tabJsonView'),
       templateCodeDisplay: document.getElementById('templateCodeDisplay'),
@@ -657,9 +652,6 @@
     }
 
     DOM.resultsScreen.classList.add('hidden');
-
-
-
 
     renderPalette();
     renderCurrentQuestion();
@@ -1222,8 +1214,6 @@
     DOM.resultsTimestamp.textContent = `Completed on ${state.submittedAt}`;
     DOM.resultsPercentage.textContent = `${res.scorePercentage}%`;
     DOM.headerTestSubtitle.textContent = "Test Completed • Performance Analysis";
-
-
 
     // Stop header timer pill & set full progress bar
     updateTimerDisplay();
@@ -2639,7 +2629,6 @@ Take every doubtful question I provide, preserve it exactly as the first questio
     if (DOM.btnExportMarkedTop) DOM.btnExportMarkedTop.addEventListener('click', exportMarkedQuestionsJson);
 
     // AI Prompt Modal Controls
-
     if (DOM.btnCloseTemplateModal) DOM.btnCloseTemplateModal.addEventListener('click', closeTemplateModal);
     if (DOM.tabPromptView) DOM.tabPromptView.addEventListener('click', () => switchTemplateTab('pdf'));
     if (DOM.tabJsonView) DOM.tabJsonView.addEventListener('click', () => switchTemplateTab('revision'));
