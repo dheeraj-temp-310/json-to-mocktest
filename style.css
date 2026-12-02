@@ -3142,7 +3142,23 @@ textarea:focus-visible, select:focus-visible, [role="button"]:focus-visible {
   .header-center { gap: 8px; }
   .header-progress-track { width: 76px; }
   .main-wrapper { grid-template-columns: minmax(0,1fr); padding-top: 18px; }
-  .palette-sidebar { display: flex; }
+  .header-actions .btn-sidebar-toggle { display: inline-flex !important; }
+  .palette-sidebar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(340px, 88vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    z-index: 120;
+    transform: translateX(100%);
+    border-radius: 22px 0 0 22px;
+  }
+  .palette-sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop { z-index: 110; }
 }
 @media (max-width: 900px) {
   .app-header {
