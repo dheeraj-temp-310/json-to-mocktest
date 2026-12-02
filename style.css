@@ -937,6 +937,20 @@ textarea {
   color: #fff;
 }
 
+.option-item::after {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  content: "";
+  opacity: 0;
+  transform: scale(.65);
+}
+
 .option-item.selected::after {
   display: grid;
   width: 22px;
