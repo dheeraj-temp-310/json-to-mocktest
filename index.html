@@ -4,110 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="description" content="Professional, minimalist, dark-themed mock test platform with per-question time tracking, revision marking, notes, and detailed analytics.">
-  <meta name="theme-color" content="#090a0f">
-  <title>Portal</title>
+  <meta name="theme-color" content="#000000">
+  <title>Exam Studio</title>
   
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  
   <!-- Styles -->
-  <link rel="stylesheet" href="style.css?v=20261202-palette-guard3">
-  <style id="critical-palette-layout">
-
-
-/* FINAL PALETTE DIMENSION GUARD — ID specificity protects against legacy rules. */
-#paletteSidebar {
-  box-sizing: border-box !important;
-  min-width: 0 !important;
-  overflow: hidden !important;
-}
-#paletteSidebar .palette-grid-container {
-  min-width: 0 !important;
-  min-height: 0 !important;
-  overflow: auto !important;
-}
-#paletteSidebar .palette-grid {
-  display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  align-content: start !important;
-  justify-items: center !important;
-  gap: 9px !important;
-}
-#paletteSidebar .palette-btn {
-  box-sizing: border-box !important;
-  display: grid !important;
-  place-items: center !important;
-  width: 100% !important;
-  max-width: 58px !important;
-  min-width: 0 !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  aspect-ratio: auto !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  font-size: 12px !important;
-  line-height: 1 !important;
-}
-@media (max-width: 1100px) {
-  #mainWrapper {
-    display: block !important;
-    overflow: visible !important;
-  }
-  #paletteSidebar {
-    display: flex !important;
-    position: fixed !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: auto !important;
-    width: min(360px, 88vw) !important;
-    min-width: 0 !important;
-    max-width: 360px !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    max-height: none !important;
-    margin: 0 !important;
-    z-index: 120 !important;
-    border-radius: 22px 0 0 22px !important;
-    transform: translateX(105%) !important;
-    visibility: hidden !important;
-    transition: transform 300ms cubic-bezier(.2,.75,.25,1), visibility 300ms !important;
-  }
-  #paletteSidebar.open {
-    transform: translateX(0) !important;
-    visibility: visible !important;
-  }
-  #paletteSidebar .palette-header,
-  #paletteSidebar .palette-summary {
-    flex: 0 0 auto !important;
-  }
-  #paletteSidebar .palette-grid-container {
-    flex: 1 1 auto !important;
-    padding: 16px !important;
-  }
-  #sidebarBackdrop { z-index: 110 !important; }
-}
-@media (min-width: 1101px) {
-  #mainWrapper {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 304px !important;
-  }
-  #paletteSidebar {
-    position: sticky !important;
-    top: 94px !important;
-    width: 304px !important;
-    min-width: 304px !important;
-    max-width: 304px !important;
-    height: calc(100vh - 116px) !important;
-    max-height: calc(100vh - 116px) !important;
-    transform: none !important;
-    visibility: visible !important;
-  }
-}
-
-  </style>
+  <link rel="stylesheet" href="style.css?v=20261202-ios26-final">
 </head>
 <body>
 
@@ -250,11 +152,11 @@
         <div class="resume-banner hidden" id="resumeBanner">
           <div>
             <strong>Unfinished Test Found</strong>
-            <p style="font-size: 0.82rem; color: var(--text-secondary);">We detected a previously saved test session in your browser storage.</p>
+            <p class="resume-copy">We detected a previously saved test session in your browser storage.</p>
           </div>
-          <div style="display: flex; gap: 0.5rem;">
-            <button type="button" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" id="btnDiscardSaved">Start Fresh</button>
-            <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" id="btnResumeSaved">Resume</button>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-secondary btn-compact" id="btnDiscardSaved">Start Fresh</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btnResumeSaved">Resume</button>
           </div>
         </div>
 
@@ -407,7 +309,7 @@
             <h2 class="palette-title">Questions</h2>
             <p class="palette-heading-note">Jump to any question</p>
           </div>
-          <button type="button" class="btn-icon-text" id="btnCloseSidebar" style="padding: 0.3rem 0.5rem;" title="Close palette">
+          <button type="button" class="btn-icon-text icon-button-compact btn-modal-close" id="btnCloseSidebar" title="Close palette">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -461,8 +363,8 @@
           <span class="badge badge-category" id="resultsCategoryBadge">Assessment Completed</span>
           <h2 class="results-title" id="resultsTestTitle">General Knowledge Mock Test</h2>
           <p class="results-subtitle" id="resultsTimestamp">Completed on --:--</p>
-          <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap;" class="btn-print-hide">
-            <button type="button" class="btn btn-secondary" id="btnRetakeTestTop" style="font-size: 0.85rem; padding: 0.45rem 0.9rem;">
+          <div class="btn-print-hide results-header-actions">
+            <button type="button" class="btn btn-secondary btn-results" id="btnRetakeTestTop">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="1 4 1 10 7 10"></polyline>
                 <polyline points="23 20 23 14 17 14"></polyline>
@@ -470,7 +372,7 @@
               </svg>
               Retake Test
             </button>
-            <button type="button" class="btn btn-primary" id="btnExportReportTop" style="font-size: 0.85rem; padding: 0.45rem 0.9rem;" title="Download complete test analysis in JSON format">
+            <button type="button" class="btn btn-primary btn-results" id="btnExportReportTop" title="Download complete test analysis in JSON format">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -478,7 +380,7 @@
               </svg>
               Export Report
             </button>
-            <button type="button" class="btn btn-secondary" id="btnExportMarkedTop" style="font-size: 0.85rem; padding: 0.45rem 0.9rem; border-color: rgba(245, 158, 11, 0.4); color: var(--color-warning);" title="Export only marked questions with personal notes in JSON format">
+            <button type="button" class="btn btn-secondary btn-results btn-export-marked" id="btnExportMarkedTop" title="Export only marked questions with personal notes in JSON format">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
               </svg>
@@ -532,14 +434,14 @@
       </div>
 
       <!-- Time Insights Row -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
-        <div class="stat-item" style="padding: 1rem; border-color: var(--border-default);">
-          <span class="stat-label">⚡ Fastest Question Answered</span>
-          <span class="stat-value" id="metricFastestQ" style="font-size: 0.95rem; font-weight: 600; color: var(--accent-primary);">Question 1 (5s)</span>
+      <div class="insights-grid">
+        <div class="stat-item insight-stat">
+          <span class="stat-label"><svg class="inline-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg> Fastest Question Answered</span>
+          <span class="stat-value insight-value insight-value-accent" id="metricFastestQ">Question 1 (5s)</span>
         </div>
-        <div class="stat-item" style="padding: 1rem; border-color: var(--border-default);">
-          <span class="stat-label">⏳ Slowest Question Spent</span>
-          <span class="stat-value" id="metricSlowestQ" style="font-size: 0.95rem; font-weight: 600; color: var(--color-warning);">Question 4 (1m 42s)</span>
+        <div class="stat-item insight-stat">
+          <span class="stat-label"><svg class="inline-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Slowest Question Spent</span>
+          <span class="stat-value insight-value insight-value-warning" id="metricSlowestQ">Question 4 (1m 42s)</span>
         </div>
       </div>
 
@@ -554,7 +456,7 @@
           <button type="button" class="filter-tab" data-filter="notes">With Notes (<span id="tabCountNotes">0</span>)</button>
         </div>
 
-        <div style="display: flex; gap: 0.5rem;" class="btn-print-hide">
+        <div class="btn-print-hide inline-actions">
           <button type="button" class="btn btn-secondary" id="btnRetakeTest">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="1 4 1 10 7 10"></polyline>
@@ -577,7 +479,7 @@
             </svg>
             Export JSON Report
           </button>
-          <button type="button" class="btn btn-secondary" id="btnExportMarked" style="border-color: rgba(245, 158, 11, 0.4); color: var(--color-warning);" title="Export only marked questions with your personal notes in JSON format">
+          <button type="button" class="btn btn-secondary btn-export-marked" id="btnExportMarked" title="Export only marked questions with your personal notes in JSON format">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
             </svg>
@@ -611,7 +513,7 @@
           </svg>
           Confirm Test Submission
         </h3>
-        <button type="button" class="btn-icon-text" id="btnCloseSubmitModal" style="padding: 0.2rem 0.4rem;">
+        <button type="button" class="btn-icon-text icon-button-compact btn-modal-close" id="btnCloseSubmitModal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -629,23 +531,23 @@
           </div>
           <div class="stat-item">
             <span class="stat-label">Answered</span>
-            <span class="stat-value" id="modalStatAnswered" style="color: var(--color-success);">0</span>
+            <span class="stat-value text-success" id="modalStatAnswered">0</span>
           </div>
           <div class="stat-item">
             <span class="stat-label">Unanswered</span>
-            <span class="stat-value" id="modalStatUnanswered" style="color: var(--color-unanswered);">12</span>
+            <span class="stat-value text-unanswered" id="modalStatUnanswered">12</span>
           </div>
           <div class="stat-item">
             <span class="stat-label">Marked for Revision</span>
-            <span class="stat-value" id="modalStatMarked" style="color: var(--color-warning);">0</span>
+            <span class="stat-value text-warning" id="modalStatMarked">0</span>
           </div>
-          <div class="stat-item" style="grid-column: span 2;">
+          <div class="stat-item stat-item-wide">
             <span class="stat-label">Time Remaining</span>
-            <span class="stat-value" id="modalStatTimeRemaining" style="color: var(--accent-primary);">30:00</span>
+            <span class="stat-value text-accent" id="modalStatTimeRemaining">30:00</span>
           </div>
         </div>
 
-        <p style="font-size: 0.8rem; color: var(--text-muted);">Note: You cannot modify your answers once the test is submitted.</p>
+        <p class="modal-footnote">Note: You cannot modify your answers once the test is submitted.</p>
       </div>
 
       <div class="modal-footer">
@@ -657,7 +559,7 @@
 
   <!-- Load / Custom JSON Modal -->
   <div class="modal-overlay" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
-    <div class="modal-card" style="max-width: 600px;">
+    <div class="modal-card modal-card-narrow">
       <div class="modal-header">
         <h3 class="modal-title" id="jsonModalTitle">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -668,7 +570,7 @@
           </svg>
           Load Custom Question JSON
         </h3>
-        <button type="button" class="btn-icon-text" id="btnCloseJsonModal" style="padding: 0.2rem 0.4rem;">
+        <button type="button" class="btn-icon-text icon-button-compact btn-modal-close" id="btnCloseJsonModal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -677,19 +579,19 @@
       </div>
 
       <div class="modal-body">
-        <div style="margin-bottom: 0.5rem;">
-          <span style="font-size: 0.85rem; color: var(--text-secondary);">Upload or paste a JSON test file.</span>
+        <div class="json-intro">
+          <span class="modal-description">Upload or paste a JSON test file.</span>
         </div>
 
         <div class="json-dropzone" id="jsonDropzone">
-          <input type="file" id="jsonFileInput" accept=".json,application/json" style="display: none;">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" style="margin-bottom: 0.5rem;">
+          <input type="file" id="jsonFileInput" accept=".json,application/json" class="visually-hidden-input">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" class="json-intro">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <div style="font-size: 0.88rem; font-weight: 500;">Click to upload JSON file</div>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">or drag and drop here</div>
+          <div class="dropzone-title">Click to upload JSON file</div>
+          <div class="dropzone-note">or drag and drop here</div>
         </div>
 
         <textarea class="json-textarea" id="jsonPasteArea" placeholder='Or paste JSON here: { "testTitle": "...", "durationMinutes": 30, "questions": [...] }'></textarea>
@@ -706,7 +608,7 @@
 
   <!-- AI Prompt Modal -->
   <div class="modal-overlay" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
-    <div class="modal-card" style="max-width: 750px;">
+    <div class="modal-card modal-card-wide">
       <div class="modal-header">
         <h3 class="modal-title" id="templateModalTitle">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2">
@@ -714,7 +616,7 @@
           </svg>
           AI Prompts & Generators
         </h3>
-        <button type="button" class="btn-icon-text" id="btnCloseTemplateModal" style="padding: 0.2rem 0.4rem;">
+        <button type="button" class="btn-icon-text icon-button-compact btn-modal-close" id="btnCloseTemplateModal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -723,13 +625,13 @@
       </div>
 
       <div class="modal-body">
-        <p style="font-size: 0.85rem; margin-bottom: 0.75rem; color: var(--text-secondary);">
+        <p class="modal-description">
           Copy these prompts and paste them into ChatGPT, Claude, or Google Gemini to automatically generate full mock tests or doubt-based revision practice sets.
         </p>
 
         <div class="modal-tabs">
-          <button type="button" class="modal-tab-btn active" id="tabPromptView">📄 PDF Question Generator</button>
-          <button type="button" class="modal-tab-btn" id="tabJsonView">🔄 Revision Questions Prompt</button>
+          <button type="button" class="modal-tab-btn active" id="tabPromptView"><svg class="inline-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg> PDF Question Generator</button>
+          <button type="button" class="modal-tab-btn" id="tabJsonView"><svg class="inline-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7.5 7.5 0 0 1 12.6-2L20 12M4 12l1.9 4.9A7.5 7.5 0 0 0 18.5 15"/></svg> Revision Questions Prompt</button>
         </div>
 
         <!-- Code Preview Box -->
@@ -768,7 +670,7 @@
           </svg>
           Restart Test to Change Mode?
         </h3>
-        <button type="button" class="btn-icon-text" id="btnCloseSwitchModeModal" style="padding: 0.2rem 0.4rem;">
+        <button type="button" class="btn-icon-text icon-button-compact btn-modal-close" id="btnCloseSwitchModeModal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -780,7 +682,7 @@
         <p id="switchModePromptText">
           Switching mode requires restarting the test session. Your current answers and timer progress will be reset.
         </p>
-        <div style="background-color: var(--bg-surface-elevated); border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 0.85rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+        <div class="mode-switch-note">
           <strong>• Practice Mode:</strong> Displays instant feedback, correct answers, and explanations right after selecting an option.<br>
           <strong>• Test Mode:</strong> Realistic mock exam simulation with answers and metrics revealed only after final submission.
         </div>
