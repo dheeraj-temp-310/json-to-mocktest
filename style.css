@@ -400,7 +400,7 @@ textarea {
   pointer-events: none;
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  transition: opacity var(--duration-medium) var(--ease-out), visibility var(--duration-medium);
+  transition: opacity var(--duration-medium) var(--ease-out), visibility 0s linear var(--duration-medium);
 }
 
 /* 4. COMPONENTS */
@@ -1766,7 +1766,7 @@ textarea {
   font-weight: 640;
   white-space: nowrap;
   scroll-snap-align: start;
-  transition: none;
+  transition: transform 120ms var(--ease-out);
 }
 
 .filter-tab:hover {
@@ -1931,13 +1931,14 @@ textarea {
   pointer-events: none;
   -webkit-backdrop-filter: blur(28px) saturate(125%);
   backdrop-filter: blur(28px) saturate(125%);
-  transition: opacity var(--duration-medium) var(--ease-out), visibility var(--duration-medium);
+  transition: opacity var(--duration-medium) var(--ease-out), visibility 0s linear var(--duration-medium);
 }
 
 .modal-overlay.active {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+  transition: opacity var(--duration-medium) var(--ease-out), visibility 0s;
 }
 
 .modal-card {
@@ -2106,7 +2107,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 630;
-  transition: none;
+  transition: transform 120ms var(--ease-out);
 }
 
 .modal-tab-btn.active {
@@ -2304,12 +2305,13 @@ textarea {
     box-shadow: var(--shadow-sheet);
     transform: translateX(105%);
     visibility: hidden;
-    transition: transform var(--duration-sheet) var(--ease-spring), visibility var(--duration-sheet);
+    transition: transform var(--duration-sheet) var(--ease-spring), visibility 0s linear var(--duration-sheet);
   }
 
   .palette-sidebar.open {
     transform: translateX(0);
     visibility: visible;
+    transition: transform var(--duration-sheet) var(--ease-spring), visibility 0s;
   }
 
   .palette-sidebar::before {
@@ -2331,6 +2333,7 @@ textarea {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
+    transition: opacity var(--duration-medium) var(--ease-out), visibility 0s;
   }
 
   .palette-grid {
