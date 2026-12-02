@@ -1731,9 +1731,6 @@ textarea {
   flex-wrap: wrap;
 }
 
-/* Actions live in the results hero; keep the legacy duplicate buttons wired but hidden. */
-.results-controls-bar > .btn-print-hide { display: none; }
-
 .results-header-actions .btn {
   min-height: 40px;
   padding: 9px 15px;
