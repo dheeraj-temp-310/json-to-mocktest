@@ -533,7 +533,6 @@
   }
 
   function saveStateToStorage() {
-    if (state.isSubmitted) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
