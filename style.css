@@ -24,6 +24,8 @@
   --text-disabled: #68686d;
 
   --accent: #0a84ff;
+  --accent-primary: var(--accent);
+  --bg-surface-elevated: var(--color-glass-raised);
   --accent-text: #64b5ff;
   --accent-deep: #0756a6;
   --accent-tint: rgba(10, 132, 255, 0.14);
@@ -337,6 +339,17 @@ textarea {
 .header-actions {
   justify-content: flex-end;
   gap: 8px;
+}
+
+.header-actions .brand-text,
+.app-header .btn-pause-test span {
+  display: none;
+}
+
+.app-header .btn-pause-test {
+  width: 40px;
+  min-width: 40px;
+  padding: 9px;
 }
 
 .header-actions .btn-sidebar-toggle { display: none; }
