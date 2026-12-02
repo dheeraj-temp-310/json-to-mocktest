@@ -2588,11 +2588,11 @@ textarea:focus-visible, select:focus-visible, [role="button"]:focus-visible {
 }
 .mode-toggle-btn.active {
   color: #fff;
-  background: linear-gradient(135deg, #647fd8, #756dcc);
+  background: linear-gradient(135deg, #4b63b8, #5b57ae);
   box-shadow: 0 4px 13px rgba(100,127,216,.25), inset 0 1px 0 rgba(255,255,255,.18);
 }
 .mode-toggle-btn.active.practice-active {
-  background: linear-gradient(135deg, #218d78, #267f90);
+  background: linear-gradient(135deg, #176f61, #1f7184);
   box-shadow: 0 4px 13px rgba(35,145,125,.19);
 }
 .timer-pill {
@@ -2858,13 +2858,13 @@ textarea:focus-visible, select:focus-visible, [role="button"]:focus-visible {
 }
 .btn-primary, .btn-submit, .btn-resume-test {
   color: #fff;
-  background: linear-gradient(135deg, #627fdc, #776bd0);
+  background: linear-gradient(135deg, #4b63b8, #5b57ae);
   border: 1px solid rgba(190,204,255,.27);
   box-shadow: 0 6px 18px rgba(91,116,205,.22), inset 0 1px 0 rgba(255,255,255,.15);
 }
 .btn-primary:hover, .btn-submit:hover, .btn-resume-test:hover {
   transform: translateY(-1px);
-  background: linear-gradient(135deg, #7895ed, #8a7de0);
+  background: linear-gradient(135deg, #4058a8, #514ba0);
   box-shadow: 0 9px 22px rgba(91,116,205,.30);
 }
 .btn-secondary, .btn-ghost, .btn-nav-compact, .btn-nav-bottom {
