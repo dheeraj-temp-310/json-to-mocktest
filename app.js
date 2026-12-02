@@ -247,15 +247,10 @@
       metricFastestQ: document.getElementById('metricFastestQ'),
       metricSlowestQ: document.getElementById('metricSlowestQ'),
       reviewContainer: document.getElementById('reviewContainer'),
-      btnRetakeTest: document.getElementById('btnRetakeTest'),
       btnRetakeTestTop: document.getElementById('btnRetakeTestTop'),
-      btnExportReport: document.getElementById('btnExportReport'),
       btnExportReportTop: document.getElementById('btnExportReportTop'),
-      btnExportMarked: document.getElementById('btnExportMarked'),
       btnExportMarkedTop: document.getElementById('btnExportMarkedTop'),
       topMarkedCount: document.getElementById('topMarkedCount'),
-      controlsMarkedCount: document.getElementById('controlsMarkedCount'),
-      btnOpenTemplateModal: document.getElementById('btnOpenTemplateModal'),
       filterTabs: document.querySelectorAll('.filter-tab'),
       tabCountAll: document.getElementById('tabCountAll'),
       tabCountCorrect: document.getElementById('tabCountCorrect'),
@@ -1282,7 +1277,6 @@
     if (DOM.tabCountMarked) DOM.tabCountMarked.textContent = String(markedCount);
     if (DOM.tabCountNotes) DOM.tabCountNotes.textContent = String(notesCount);
     if (DOM.topMarkedCount) DOM.topMarkedCount.textContent = String(markedCount);
-    if (DOM.controlsMarkedCount) DOM.controlsMarkedCount.textContent = String(markedCount);
 
     renderReviewList(res.questionResults, state.reviewFilter);
   }
@@ -2640,17 +2634,11 @@ Take every doubtful question I provide, preserve it exactly as the first questio
       }, state.mode);
     };
 
-    if (DOM.btnRetakeTest) DOM.btnRetakeTest.addEventListener('click', handleRetake);
     if (DOM.btnRetakeTestTop) DOM.btnRetakeTestTop.addEventListener('click', handleRetake);
-
-    if (DOM.btnExportReport) DOM.btnExportReport.addEventListener('click', exportJsonReport);
     if (DOM.btnExportReportTop) DOM.btnExportReportTop.addEventListener('click', exportJsonReport);
-
-    if (DOM.btnExportMarked) DOM.btnExportMarked.addEventListener('click', exportMarkedQuestionsJson);
     if (DOM.btnExportMarkedTop) DOM.btnExportMarkedTop.addEventListener('click', exportMarkedQuestionsJson);
 
     // AI Prompt Modal Controls
-    if (DOM.btnOpenTemplateModal) DOM.btnOpenTemplateModal.addEventListener('click', openTemplateModal);
     if (DOM.btnOpenTemplateFromJsonModal) DOM.btnOpenTemplateFromJsonModal.addEventListener('click', openTemplateModal);
     if (DOM.btnCloseTemplateModal) DOM.btnCloseTemplateModal.addEventListener('click', closeTemplateModal);
     if (DOM.tabPromptView) DOM.tabPromptView.addEventListener('click', () => switchTemplateTab('pdf'));
