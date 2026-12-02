@@ -3403,3 +3403,94 @@ textarea:focus-visible, select:focus-visible, [role="button"]:focus-visible {
     min-height: 43px;
   }
 }
+
+
+/* FINAL PALETTE DIMENSION GUARD — ID specificity protects against legacy rules. */
+#paletteSidebar {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+#paletteSidebar .palette-grid-container {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+}
+#paletteSidebar .palette-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-content: start !important;
+  justify-items: center !important;
+  gap: 9px !important;
+}
+#paletteSidebar .palette-btn {
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  max-width: 58px !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  aspect-ratio: auto !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+@media (max-width: 1100px) {
+  #mainWrapper {
+    display: block !important;
+    overflow: visible !important;
+  }
+  #paletteSidebar {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: min(360px, 88vw) !important;
+    min-width: 0 !important;
+    max-width: 360px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    z-index: 120 !important;
+    border-radius: 22px 0 0 22px !important;
+    transform: translateX(105%) !important;
+    visibility: hidden !important;
+    transition: transform 300ms cubic-bezier(.2,.75,.25,1), visibility 300ms !important;
+  }
+  #paletteSidebar.open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+  #paletteSidebar .palette-header,
+  #paletteSidebar .palette-summary {
+    flex: 0 0 auto !important;
+  }
+  #paletteSidebar .palette-grid-container {
+    flex: 1 1 auto !important;
+    padding: 16px !important;
+  }
+  #sidebarBackdrop { z-index: 110 !important; }
+}
+@media (min-width: 1101px) {
+  #mainWrapper {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 304px !important;
+  }
+  #paletteSidebar {
+    position: sticky !important;
+    top: 94px !important;
+    width: 304px !important;
+    min-width: 304px !important;
+    max-width: 304px !important;
+    height: calc(100vh - 116px) !important;
+    max-height: calc(100vh - 116px) !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+}
