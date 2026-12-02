@@ -32,6 +32,7 @@
           </svg>
         </div>
         <div class="test-title-wrapper">
+          <span class="app-brand-name">Exam Studio</span>
           <span class="test-subtitle" id="headerTestSubtitle">Question 1 of 12</span>
         </div>
       </div>
@@ -241,6 +242,7 @@
           </div>
 
           <!-- Question Content -->
+          <div class="question-prompt-eyebrow" aria-hidden="true">Question prompt</div>
           <div class="question-text" id="questionText">
             Loading test question...
           </div>
@@ -306,7 +308,11 @@
       <aside class="palette-sidebar" id="paletteSidebar" aria-label="Question Navigation Palette">
         
         <div class="palette-header">
-          <h2 class="palette-title">Question Palette</h2>
+          <div class="palette-heading">
+            <span class="palette-kicker">SESSION MAP</span>
+            <h2 class="palette-title">Questions</h2>
+            <p class="palette-heading-note">Jump to any question</p>
+          </div>
           <button type="button" class="btn-icon-text" id="btnCloseSidebar" style="padding: 0.3rem 0.5rem;" title="Close palette">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="18" y1="6" x2="6" y2="18"></line>
