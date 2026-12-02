@@ -1718,17 +1718,31 @@ textarea {
 
 .filter-tabs {
   display: flex;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  flex: 0 1 auto;
   align-items: center;
   gap: 4px;
   padding: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
   background: rgba(255,255,255,.045);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-tab {
+  flex: 0 0 auto;
   min-height: 35px;
   padding: 7px 12px;
   border: 1px solid transparent;
@@ -1738,6 +1752,7 @@ textarea {
   font-size: 11px;
   font-weight: 640;
   white-space: nowrap;
+  scroll-snap-align: start;
   transition: none;
 }
 
@@ -2537,3 +2552,66 @@ textarea {
 
   body::before { animation: none; }
 }
+
+
+/* Narrow viewport containment: children must shrink inside their grid/flex parents. */
+.app-container,
+.app-header,
+.brand-section,
+.header-center,
+.header-actions,
+.main-wrapper,
+.test-workspace,
+.question-card,
+.question-header,
+.question-header-top-row,
+.question-meta-badge-group,
+.question-actions-top,
+.options-grid,
+.test-bottom-nav,
+.nav-group-left,
+.nav-group-right,
+.palette-sidebar,
+.results-screen,
+.results-header-card,
+.results-headline,
+.results-header-actions,
+.score-hero-container,
+.progress-ring-wrapper,
+.metrics-grid,
+.metric-card,
+.insights-grid,
+.insight-stat,
+.results-controls-bar,
+.filter-tabs,
+.review-list,
+.review-item-card,
+.review-card-header,
+.review-meta-group,
+.review-options-grid,
+.review-option {
+  min-width: 0;
+}
+
+.app-container,
+.main-wrapper,
+.test-workspace,
+.results-screen {
+  max-width: 100%;
+}
+
+.results-controls-bar {
+  width: 100%;
+  max-width: 100%;
+}
+
+.results-headline,
+.results-header-actions,
+.score-hero-container {
+  max-width: 100%;
+}
+
+.filter-tabs {
+  scroll-padding-inline: 4px;
+}
+
