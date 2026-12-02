@@ -137,6 +137,8 @@
   let lastTimestamp = Date.now();
   let pendingSwitchMode = null;
   let questionViewTransitionId = 0;
+  let scoreRingAnimationFrame = null;
+  const resultMetricAnimationFrames = new WeakMap();
 
   // --- DOM References Dictionary ---
   let DOM = {};
@@ -1240,6 +1242,105 @@
     };
   }
 
+  function animateMetricCountUp(element, targetValue, formatter, delay = 0) {
+    if (!element) return;
+
+    const format = typeof formatter === 'function' ? formatter : value => String(value);
+    const target = Math.max(0, Number(targetValue) || 0);
+    const previousFrame = resultMetricAnimationFrames.get(element);
+
+    if (previousFrame && typeof window.cancelAnimationFrame === 'function') {
+      window.cancelAnimationFrame(previousFrame);
+    }
+
+    const prefersReducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || typeof window.requestAnimationFrame !== 'function') {
+      element.textContent = format(target);
+      resultMetricAnimationFrames.delete(element);
+      return;
+    }
+
+    element.textContent = format(0);
+    let startTime = null;
+
+    const update = timestamp => {
+      if (startTime === null) startTime = timestamp + delay;
+
+      if (timestamp < startTime) {
+        resultMetricAnimationFrames.set(element, window.requestAnimationFrame(update));
+        return;
+      }
+
+      const progress = Math.min((timestamp - startTime) / 900, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      element.textContent = format(Math.round(target * easedProgress));
+
+      if (progress < 1) {
+        resultMetricAnimationFrames.set(element, window.requestAnimationFrame(update));
+      } else {
+        element.textContent = format(target);
+        resultMetricAnimationFrames.delete(element);
+      }
+    };
+
+    resultMetricAnimationFrames.set(element, window.requestAnimationFrame(update));
+  }
+
+  function animateScoreRing(scorePercentage) {
+    const circle = DOM.scoreRingCircle;
+    const percentage = DOM.resultsPercentage;
+    if (!circle || !percentage) return;
+
+    if (scoreRingAnimationFrame !== null && typeof window.cancelAnimationFrame === 'function') {
+      window.cancelAnimationFrame(scoreRingAnimationFrame);
+      scoreRingAnimationFrame = null;
+    }
+
+    const circumference = 2 * Math.PI * 50;
+    const target = Math.max(0, Math.min(100, Number(scorePercentage) || 0));
+    const prefersReducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    circle.style.strokeDasharray = String(circumference);
+    circle.style.strokeDashoffset = String(circumference);
+
+    const renderProgress = progress => {
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const currentPercentage = Math.round(target * easedProgress);
+      percentage.textContent = `${currentPercentage}%`;
+      circle.style.strokeDashoffset = String(
+        circumference - (currentPercentage / 100) * circumference
+      );
+    };
+
+    if (prefersReducedMotion || typeof window.requestAnimationFrame !== 'function') {
+      percentage.textContent = `${target}%`;
+      circle.style.strokeDashoffset = String(circumference - (target / 100) * circumference);
+      return;
+    }
+
+    percentage.textContent = '0%';
+    let startTime = null;
+
+    const update = timestamp => {
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / 900, 1);
+      renderProgress(progress);
+
+      if (progress < 1) {
+        scoreRingAnimationFrame = window.requestAnimationFrame(update);
+      } else {
+        percentage.textContent = `${target}%`;
+        circle.style.strokeDashoffset = String(circumference - (target / 100) * circumference);
+        scoreRingAnimationFrame = null;
+      }
+    };
+
+    scoreRingAnimationFrame = window.requestAnimationFrame(update);
+  }
+
   function renderResultsDashboard() {
     const res = calculateResults();
 
@@ -1253,7 +1354,6 @@
 
     DOM.resultsTestTitle.textContent = state.testTitle;
     DOM.resultsTimestamp.textContent = `Completed on ${state.submittedAt}`;
-    DOM.resultsPercentage.textContent = `${res.scorePercentage}%`;
     DOM.headerTestSubtitle.textContent = "Test Completed • Performance Analysis";
 
     // Stop header timer pill & set full progress bar
@@ -1261,19 +1361,19 @@
     DOM.headerProgressBar.style.width = '100%';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // Animate Progress Ring (Circumference ~ 314.159)
-    const circumference = 2 * Math.PI * 50;
-    const offset = circumference - (res.scorePercentage / 100) * circumference;
-    DOM.scoreRingCircle.style.strokeDashoffset = offset;
+    // Score number and ring animate together over 900ms.
+    animateScoreRing(res.scorePercentage);
 
-    // Accuracy & Metrics
-    if (DOM.metricAccuracy) DOM.metricAccuracy.textContent = `${res.accuracyRate}%`;
+    // Metric values count up with a 60ms stagger between cards.
+    animateMetricCountUp(DOM.metricAccuracy, res.accuracyRate, value => `${value}%`, 0);
+    animateMetricCountUp(DOM.metricCorrect, res.correct, null, 60);
+    animateMetricCountUp(DOM.metricIncorrect, res.incorrect, null, 120);
+    animateMetricCountUp(DOM.metricUnanswered, res.unanswered, null, 180);
+    animateMetricCountUp(DOM.metricTotalTime, res.totalTimeSpent, formatTime, 240);
+
+    // Accuracy & Metric Supporting Text
     if (DOM.metricAccuracySub) DOM.metricAccuracySub.textContent = `${res.correct} correct / ${res.correct + res.incorrect} attempted`;
-    if (DOM.metricCorrect) DOM.metricCorrect.textContent = `${res.correct}`;
     if (DOM.metricCorrectSub) DOM.metricCorrectSub.textContent = `Score: ${res.correct} / ${res.totalQuestions}`;
-    if (DOM.metricIncorrect) DOM.metricIncorrect.textContent = `${res.incorrect}`;
-    if (DOM.metricUnanswered) DOM.metricUnanswered.textContent = `${res.unanswered}`;
-    if (DOM.metricTotalTime) DOM.metricTotalTime.textContent = formatTime(res.totalTimeSpent);
     if (DOM.metricAvgTime) DOM.metricAvgTime.textContent = `Avg: ${res.avgTimePerQ}s / question`;
 
     // Fastest & Slowest
