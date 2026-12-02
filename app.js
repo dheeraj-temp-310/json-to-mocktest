@@ -9,6 +9,7 @@
 
   // --- Constants & Keys ---
   const STORAGE_KEY = 'MOCK_TEST_STATE_V3';
+  const INACTIVITY_TIMEOUT_MS = 20 * 60 * 60 * 1000;
   const DEFAULT_QUESTIONS_DATA = {
     testTitle: "Comprehensive General & Tech Aptitude Mock Test",
     durationMinutes: 20,
@@ -528,6 +529,19 @@
   // STORAGE & STATE PERSISTENCE
   // ==========================================================================
 
+  function markUserActivity() {
+    if (!state || state.isSubmitted) return;
+    state.lastActivityAt = Date.now();
+    saveStateToStorage();
+  }
+
+  function isSavedStateExpired(saved) {
+    if (!saved || saved.isSubmitted) return false;
+    const lastActivityAt = Number(saved.lastActivityAt);
+    // Treat older saved sessions without a timestamp as expired rather than keeping them indefinitely.
+    return !Number.isFinite(lastActivityAt) || Date.now() - lastActivityAt >= INACTIVITY_TIMEOUT_MS;
+  }
+
   function saveStateToStorage() {
     if (state.isSubmitted) return;
     try {
@@ -566,8 +580,13 @@
     initDOM();
     setupEventListeners();
 
-    // Check for saved state first
-    const saved = loadStateFromStorage();
+    // Check for saved state first; unfinished attempts expire after 20 hours without user activity.
+    let saved = loadStateFromStorage();
+    if (saved && isSavedStateExpired(saved)) {
+      clearStoredState();
+      saved = null;
+      showToast('Your previous attempt expired after 20 hours of inactivity. A new test has been started.');
+    }
 
     // Try fetching external questions.json, else fallback to DEFAULT_QUESTIONS_DATA
     let initialData = DEFAULT_QUESTIONS_DATA;
@@ -587,6 +606,7 @@
       renderResultsDashboard();
     } else if (saved && !saved.isSubmitted) {
       state = saved;
+      state.isPaused = true;
       DOM.resumeBanner.classList.remove('hidden');
       startTestUI();
     } else {
@@ -614,6 +634,8 @@
       secondsRemaining: durationMins * 60,
       isSubmitted: false,
       submittedAt: null,
+      lastActivityAt: Date.now(),
+      isPaused: false,
       reviewFilter: "all"
     };
 
@@ -627,8 +649,9 @@
 
   function resumeSavedTest() {
     const saved = loadStateFromStorage();
-    if (saved) {
+    if (saved && !isSavedStateExpired(saved)) {
       state = saved;
+      state.isPaused = true;
       DOM.resumeBanner.classList.add('hidden');
       startTestUI();
     }
@@ -2736,6 +2759,11 @@ Take every doubtful question I provide, preserve it exactly as the first questio
           }
         }
       }
+    });
+
+    // Refresh the inactivity window only for real user interactions, never timer autosaves.
+    ['pointerdown', 'keydown', 'input', 'change'].forEach(eventName => {
+      document.addEventListener(eventName, markUserActivity, true);
     });
   }
 
