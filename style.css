@@ -1643,8 +1643,8 @@ textarea {
 .progress-ring-circle {
   stroke: var(--accent);
   stroke-width: 8;
-  stroke-dasharray: 314.159;
-  stroke-dashoffset: 314.159;
+  stroke-dasharray: 345.575;
+  stroke-dashoffset: 345.575;
   stroke-linecap: round;
   filter: drop-shadow(0 0 7px rgba(10,132,255,.32));
 }
