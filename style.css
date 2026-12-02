@@ -711,6 +711,17 @@ textarea {
   animation: surface-enter 350ms var(--ease-spring) both;
 }
 
+/* Saved-session banner above pause overlay */
+#resumeBanner:not(.hidden) {
+  position: fixed;
+  z-index: 110;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  left: 16px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
 .resume-banner strong {
   display: block;
   margin-bottom: 3px;
