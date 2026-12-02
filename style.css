@@ -844,10 +844,6 @@ textarea {
   color: #ddb0ff;
 }
 
-.question-nav-top-toolbar {
-  display: none;
-}
-
 .question-prompt-eyebrow {
   display: flex;
   align-items: center;
@@ -1199,9 +1195,6 @@ textarea {
 .notes-drawer:not(.hidden) {
   animation: notes-enter 280ms var(--ease-spring) both;
 }
-
-/* Single navigation set; original top toolbar remains in DOM for existing listeners. */
-.question-nav-top-toolbar { display: none; }
 
 .test-bottom-nav {
   position: sticky;
