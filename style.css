@@ -339,6 +339,8 @@ textarea {
   gap: 8px;
 }
 
+.header-actions .btn-sidebar-toggle { display: none; }
+
 .main-wrapper {
   display: grid;
   width: min(100%, 1600px);
@@ -2259,8 +2261,6 @@ textarea {
 }
 
 @media (max-width: 768px) {
-  :root { --header-height: auto; }
-
   .app-header {
     grid-template-columns: minmax(0,1fr) auto;
     gap: 9px 12px;
@@ -2428,16 +2428,10 @@ textarea {
 
 /* 9. PRINT */
 @media print {
-  :root {
-    color-scheme: light;
-    --text-primary: #111827;
-    --text-secondary: #374151;
-  }
-
   html, body {
     min-width: 0;
-    background: #fff !important;
-    color: #111827 !important;
+    background: #fff ;
+    color: #111827 ;
     font-size: 11pt;
   }
 
@@ -2452,7 +2446,7 @@ textarea {
   .btn-print-hide,
   .resume-banner,
   .toast-msg {
-    display: none !important;
+    display: none ;
   }
 
   .app-container { display: block; }
@@ -2466,28 +2460,28 @@ textarea {
   .insight-stat {
     break-inside: avoid;
     border: 1px solid #d1d5db;
-    background: #fff !important;
-    color: #111827 !important;
+    background: #fff ;
+    color: #111827 ;
     box-shadow: none;
     backdrop-filter: none;
   }
 
-  .results-screen { display: flex !important; max-width: none; padding: 0; }
+  .results-screen { display: flex ; max-width: none; padding: 0; }
   .question-text,
   .results-title,
   .metric-number,
   .stat-value,
-  .review-question-text { color: #111827 !important; }
+  .review-question-text { color: #111827 ; }
   .text-secondary,
   .metric-title,
   .metric-sub,
   .results-subtitle,
-  .stat-label { color: #4b5563 !important; }
-  .review-option { border: 1px solid #d1d5db; background: #fff !important; color: #111827 !important; }
-  .explanation-solution-box { border-color: #86efac; background: #f0fdf4 !important; }
+  .stat-label { color: #4b5563 ; }
+  .review-option { border: 1px solid #d1d5db; background: #fff ; color: #111827 ; }
+  .explanation-solution-box { border-color: #86efac; background: #f0fdf4 ; }
   .explanation-solution-text,
   .explanation-extra-text,
-  .explanation-option-text { color: #1f2937 !important; }
+  .explanation-option-text { color: #1f2937 ; }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
