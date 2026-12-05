@@ -199,6 +199,9 @@
       countUnanswered: document.getElementById('countUnanswered'),
       countMarked: document.getElementById('countMarked'),
       countMarkedAnswered: document.getElementById('countMarkedAnswered'),
+      practiceCountPills: document.getElementById('practiceCountPills'),
+      countCorrect: document.getElementById('countCorrect'),
+      countWrong: document.getElementById('countWrong'),
       paletteGrid: document.getElementById('paletteGrid'),
 
       // Submit Modal
@@ -951,8 +954,8 @@
     if (DOM.btnPrevQuestion) DOM.btnPrevQuestion.disabled = isFirst;
     if (DOM.btnNextQuestion) DOM.btnNextQuestion.disabled = isLast;
 
-    // Update Palette active state
-    updatePaletteActiveState();
+    // Refresh palette statuses and mode-specific summary counts.
+    updateProgressAndSummary();
   }
 
   function selectAnswer(questionId, optionKey) {
@@ -1099,12 +1102,18 @@
     let answered = 0;
     let marked = 0;
     let markedAnswered = 0;
+    let correct = 0;
+    let wrong = 0;
 
     state.questions.forEach(q => {
       const isAns = state.answers[q.id] !== undefined;
       const isMrk = !!state.marked[q.id];
 
-      if (isAns) answered++;
+      if (isAns) {
+        answered++;
+        if (state.answers[q.id] === q.answer) correct++;
+        else wrong++;
+      }
       if (isMrk) marked++;
       if (isAns && isMrk) markedAnswered++;
     });
@@ -1115,6 +1124,9 @@
     DOM.countUnanswered.textContent = String(unanswered);
     DOM.countMarked.textContent = String(marked);
     DOM.countMarkedAnswered.textContent = String(markedAnswered);
+    if (DOM.countCorrect) DOM.countCorrect.textContent = String(correct);
+    if (DOM.countWrong) DOM.countWrong.textContent = String(wrong);
+    if (DOM.practiceCountPills) DOM.practiceCountPills.hidden = state.mode !== 'practice';
 
     // Progress bar percentage
     const progressPct = (answered / state.questions.length) * 100;
