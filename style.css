@@ -1457,6 +1457,45 @@ textarea {
   color: #e0b7ff;
 }
 
+.palette-btn.status-correct {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.palette-btn.status-wrong {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.palette-btn.is-marked {
+  box-shadow: 0 0 0 2px rgba(255,159,10,.85);
+}
+
+.palette-btn.is-marked::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background: var(--color-warning);
+  content: "";
+}
+
+.palette-btn.current.status-correct {
+  border: 2px solid #fff;
+  background: rgba(48,209,88,.16);
+}
+
+.palette-btn.current.status-wrong {
+  border: 2px solid #fff;
+  background: rgba(255,69,58,.16);
+}
+
 .palette-btn.has-notes::after {
   position: absolute;
   top: 0;
