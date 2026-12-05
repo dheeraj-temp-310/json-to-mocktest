@@ -1377,6 +1377,8 @@ textarea {
 .summary-pill.unanswered .dot { background: var(--color-unanswered); }
 .summary-pill.marked .dot { background: var(--color-warning); }
 .summary-pill.marked-answered .dot { background: var(--color-purple); }
+.summary-pill.correct .dot { background: var(--color-success); }
+.summary-pill.wrong .dot { background: var(--color-danger); }
 
 .summary-pill-count {
   color: var(--text-primary);
