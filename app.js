@@ -1080,7 +1080,10 @@
       if (isCurrent) btn.classList.add('current');
       if (hasNotes) btn.classList.add('has-notes');
 
-      if (isAnswered && isMarked) {
+      if (state.mode === 'practice' && isAnswered) {
+        btn.classList.add(state.answers[q.id] === q.answer ? 'status-correct' : 'status-wrong');
+        if (isMarked) btn.classList.add('is-marked');
+      } else if (isAnswered && isMarked) {
         btn.classList.add('status-marked-answered');
       } else if (isMarked) {
         btn.classList.add('status-marked');
